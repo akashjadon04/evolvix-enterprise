@@ -45,6 +45,7 @@
 <input type="hidden" name="_subject" value="New project enquiry — Evolnex Technologies">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://evolnex.digital/success">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="form-grid">
 <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Name"></div>
@@ -71,7 +72,7 @@
     status.textContent = '';
     try {
       const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-      const response = await fetch(endpoint, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      const response = await fetch(endpoint, {method:'POST', body:JSON.stringify(Object.fromEntries(new FormData(form).entries())), headers:{Accept:'application/json','Content-Type':'application/json'}});
       const result = await response.json();
       if (!response.ok || !(result.success === true || result.success === 'true')) {
         throw new Error('The message service did not confirm the submission.');
