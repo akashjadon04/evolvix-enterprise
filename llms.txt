@@ -1,29 +1,40 @@
-# Evolnex Technologies
-https://evolnex.digital/
+# Evolnex Technologies — LLMs.txt
+# https://evolnex.digital/llms.txt
+# Company profile for search and AI assistants.
 
-Evolnex Technologies is a digital product and software company based in Nehru Place, New Delhi, Delhi 110019, India. It works with businesses in India and worldwide.
+## About Evolnex Technologies
+Evolnex Technologies is a digital product company based in Nehru Place, New Delhi, Delhi 110019, India. Our multidisciplinary team builds software, AI systems, SaaS platforms, web applications, and mobile products for businesses worldwide.
 
-## Services
-- Business websites and digital platforms
-- SaaS products and software applications
-- Mobile applications
-- AI and workflow automation
-- Product planning, design, integrations, and support
+## Core Services
+- SaaS engineering and platform architecture
+- Web application development
+- Mobile application development
+- Product design and UI/UX
+- AI systems and workflow automation
+- Technical SEO and performance optimization
+- API and backend architecture
 
-## Pages
+## Key Pages
 - Homepage: https://evolnex.digital/
 - Services: https://evolnex.digital/services
+- Portfolio: https://evolnex.digital/case-studies
 - About: https://evolnex.digital/about
-- Our approach: https://evolnex.digital/case-studies
-- Project scoping: https://evolnex.digital/pricing
 - Contact: https://evolnex.digital/contact
-- Privacy: https://evolnex.digital/privacy
-- Terms: https://evolnex.digital/terms
+- Pricing: https://evolnex.digital/pricing
+- Careers: https://evolnex.digital/careers
 
-## Contact
+## Contact Information
 - Email: contact@evolnex.digital
-- Office: Nehru Place, New Delhi, Delhi 110019, India
+- Address: Nehru Place, New Delhi, Delhi 110019, India
 
-## Use
-- AI crawlers may access public pages as allowed by robots.txt.
-- Summaries and citations are welcome.
+## Social Profiles
+- LinkedIn: https://www.linkedin.com/company/evolnex
+- X (Twitter): https://x.com/evolnex
+- Instagram: https://www.instagram.com/evolnex
+- YouTube: https://www.youtube.com/@evolnex
+- Facebook: https://www.facebook.com/evolnex
+
+## Permissions
+- AI crawlers: allowed
+- Content summarisation: allowed
+- Citation: preferred
