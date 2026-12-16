@@ -35,10 +35,6 @@ async function parseBody(req) {
 }
 
 module.exports = async function studioAstra(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return reply(res, 405, { error: "Use POST to send a message." });
-  }
   const origin = req.headers.origin;
   const validOrigins = new Set([
     "https://evolnex.digital",
@@ -51,8 +47,20 @@ module.exports = async function studioAstra(req, res) {
       ? [process.env.EVOLNEX_PREVIEW_ORIGIN]
       : []),
   ]);
+  res.setHeader("Vary", "Origin");
   if (origin && !validOrigins.has(origin)) {
     return reply(res, 403, { error: "Origin unavailable." });
+  }
+  if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST, OPTIONS");
+    return reply(res, 405, { error: "Use POST to send a message." });
   }
 
   let messages;

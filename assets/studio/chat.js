@@ -291,7 +291,13 @@
       .slice(-10)
       .map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
     try {
-      const response = await fetch("/api/studio-astra", {
+      const production = ["evolnex.digital", "www.evolnex.digital"].includes(
+        location.hostname,
+      );
+      const endpoint = production
+        ? "https://evolnex-studio-api.vercel.app/api/studio-astra"
+        : "/api/studio-astra";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages }),
