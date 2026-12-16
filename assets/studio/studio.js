@@ -90,12 +90,6 @@
     for (const card of document.querySelectorAll("[data-category]"))
       card.hidden = value !== "All work" && card.dataset.category !== value;
   }
-  for (const slider of document.querySelectorAll("[data-compare]")) {
-    const frame = slider.closest(".comparison");
-    slider.addEventListener("input", () =>
-      frame.style.setProperty("--reveal", slider.value + "%"),
-    );
-  }
   const params = new URLSearchParams(location.search);
   for (const btn of filterButtons)
     btn.onclick = () => applyFilter(btn.dataset.filter);

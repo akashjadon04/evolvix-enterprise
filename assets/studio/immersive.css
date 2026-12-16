@@ -144,106 +144,7 @@ select:focus-visible {
   color: #231743;
   background: #ece5ff;
 }
-.refraction-hero {
-  background: #0b0b19;
-  color: var(--night-text);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.refraction-image,
-.glass-art {
-  position: absolute;
-  inset: -4%;
-  z-index: -2;
-  background:
-    url(visual/refraction.webp) 65% 54% / cover no-repeat,
-    radial-gradient(ellipse at 80% 40%, #4734aa, #14142e 56%, #0b0b19 78%);
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.015);
-  transition: transform 0.55s cubic-bezier(0.16, 0.68, 0.44, 1);
-}
-.refraction-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(
-      90deg,
-      #090a18f5 0%,
-      #0b0b19c9 25%,
-      #0b0b1955 51%,
-      transparent 79%
-    ),
-    linear-gradient(0deg, #090a18ed, transparent 34%);
-}
-.refraction-content {
-  min-height: min(810px, calc(100svh - 76px));
-  min-height: min(810px, max(630px, calc(100svh - 76px)));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  position: relative;
-  padding-block: 80px 120px;
-}
-.refraction-content .kicker,
-.glass-copy .kicker {
-  color: #e4ddff;
-}
-.refraction-content .kicker span {
-  color: #a58bff;
-}
-.refraction-content h1 {
-  font-size: clamp(5.4rem, 10vw, 10.5rem);
-  font-weight: 580;
-  letter-spacing: -0.076em;
-  line-height: 0.79;
-  text-wrap: initial;
-}
-.refraction-content h1 em {
-  color: #ddd0ff;
-  font-size: 1.13em;
-  display: inline-block;
-  margin-top: 0.04em;
-}
-.refraction-content .lede {
-  color: #eeeaf7;
-  max-width: 420px;
-  margin-block: 32px 26px;
-}
-.refraction-content .button {
-  background: #f7f4ff;
-  color: #211744;
-  border-color: transparent;
-}
-.refraction-content .button:hover {
-  background: #d8c8ff;
-}
-.refraction-content .text-link {
-  color: #f4eaff;
-  border-color: #eee0ff70;
-}
-.hero-caption {
-  position: absolute;
-  bottom: 28px;
-  left: 0;
-  right: 0;
-  border-top: 1px solid #f2e9ff42;
-  padding-top: 15px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: #d3c7ec;
-  font: 0.7rem/1.4 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.075em;
-}
-.hero-caption a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
+
 .proof-line {
   display: flex;
   flex-wrap: wrap;
@@ -262,82 +163,8 @@ select:focus-visible {
   font: 610 clamp(1rem, 1.8vw, 1.6rem) / 1 var(--display);
   letter-spacing: -0.045em;
 }
-.case-showcase .section-head {
-  margin-bottom: clamp(35px, 5vw, 78px);
-}
-.case-showcase .section-head h2 {
-  max-width: 850px;
-  font-size: clamp(3.65rem, 7.7vw, 8.4rem);
-}
-.case-rail {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
-  align-items: start;
-  gap: clamp(22px, 6vw, 98px);
-}
-.case-stage {
-  position: sticky;
-  top: 118px;
-  align-self: start;
-  margin-top: 5px;
-  background: radial-gradient(at 75% 30%, #8d82c8, #322450 70%, #19132f);
-  color: white;
-  padding: clamp(14px, 3.5vw, 49px);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.case-stage-inner {
-  aspect-ratio: 1.42;
-  position: relative;
-  isolation: isolate;
-  box-shadow: 0 18px 50px #100a23aa;
-}
-.case-stage-inner img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: translateY(12px) scale(1.04);
-  transition:
-    opacity 0.48s,
-    transform 0.7s cubic-bezier(0.16, 0.8, 0.24, 1);
-}
-.case-stage-inner img.active {
-  z-index: 1;
-  opacity: 1;
-  transform: none;
-}
-.case-stage-ui {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
-  font: 0.64rem/1.5 var(--mono);
-  letter-spacing: 0.09em;
-}
-.case-chapter {
-  min-height: min(440px, 62vh);
-  border-top: 1px solid var(--line);
-  padding-block: 30px;
-}
-.case-chapter h3 {
-  font-size: clamp(2.4rem, 4.5vw, 4.65rem);
-  margin-bottom: 14px;
-}
-.case-chapter p:not(.kicker) {
-  margin: 12px 0;
-  max-width: 49ch;
-}
-.case-chapter strong {
-  font-size: 1.14rem;
-}
-.case-inline {
-  display: none;
-}
+
 .home-capabilities h2,
-.home-lab h2,
 .home-questions h2,
 .planning h2 {
   font-size: clamp(3.05rem, 5.7vw, 6.45rem);
@@ -348,111 +175,7 @@ select:focus-visible {
 .home-capabilities .services-list summary {
   font-size: clamp(1.8rem, 3.1vw, 3.2rem);
 }
-.glass-journey {
-  position: relative;
-  background: #0e0d20;
-  color: var(--night-text);
-}
-.glass-sticky {
-  position: sticky;
-  top: 76px;
-  height: calc(100svh - 76px);
-  min-height: 510px;
-  overflow: hidden;
-  isolation: isolate;
-}
-.glass-sticky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    #090918f0 0%,
-    #0b0b19c0 34%,
-    #0b0b1960 67%,
-    #0b0b1940
-  );
-}
-.glass-art {
-  inset: -8%;
-  background:
-    url(visual/optical-lab.webp) 65% 50% / cover no-repeat,
-    radial-gradient(ellipse at 65% 50%, #5745a8, #17102b 70%);
-  transform: translate3d(0, var(--drift, 0px), 0) scale(var(--zoom, 1.02));
-  transition: none;
-}
-.glass-copy {
-  padding-inline: max(var(--gutter), calc((100vw - var(--content)) / 2));
-  padding-top: clamp(46px, 9vh, 118px);
-  width: 100%;
-}
-.glass-copy h2 {
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
-  max-width: 10.8ch;
-}
-.glass-copy h2 em {
-  color: #d7c8ff;
-}
-.glass-copy p:last-child {
-  color: #e3daef;
-  margin-top: 22px;
-  max-width: 32ch;
-}
-.glass-steps {
-  position: relative;
-  margin-top: -36vh;
-  padding-bottom: 22vh;
-  display: grid;
-  justify-items: end;
-  pointer-events: none;
-}
-.glass-step {
-  width: min(510px, 47%);
-  min-height: 43vh;
-  color: #fcfaff;
-  background: linear-gradient(115deg, #17132cdd, #16162bdd);
-  border: 1px solid #dacaff4b;
-  border-top: 3px solid #ac91fa;
-  border-radius: 4px;
-  backdrop-filter: blur(16px);
-  margin-block: 0 16vh;
-  padding: clamp(20px, 4vw, 50px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  pointer-events: auto;
-}
-.glass-step .kicker {
-  color: #d9c7ff;
-}
-.glass-step h3 {
-  font-size: clamp(2rem, 4vw, 3.7rem);
-}
-.glass-step p:last-child {
-  color: #e6e0ec;
-  margin-top: 1rem;
-}
-.home-lab {
-  align-items: center;
-}
-.home-lab .scene {
-  background-color: #e5ddf5;
-  background-image:
-    linear-gradient(#7051a820 1px, transparent 1px),
-    linear-gradient(90deg, #7051a820 1px, transparent 1px),
-    radial-gradient(at 70% 20%, #f8f0ff, transparent 70%);
-}
-.home-lab .scene-title,
-.home-lab .scene figcaption {
-  color: #3e3060;
-}
-.home-lab .scene input {
-  accent-color: #7554c7;
-}
-.home-lab .text-link {
-  margin-top: 17px;
-}
+
 .planning .directory a:hover,
 .questions summary:hover {
   color: var(--accent);
@@ -493,20 +216,7 @@ select:focus-visible {
 .inner-hero h1 {
   max-width: 950px;
 }
-[data-page="about"] .inner-hero,
-[data-page="services"] .inner-hero,
-[data-page="careers"] .inner-hero {
-  color: var(--night-text);
-  padding: clamp(48px, 8.8vw, 137px) clamp(24px, 5vw, 80px);
-  margin-top: 20px;
-  margin-bottom: 22px;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, #0b0b19f5 4%, #0b0b19ad 54%, #0b0b193b),
-    url(visual/optical-lab.webp) 65% 52% / cover,
-    #141229;
-}
+
 [data-page="about"] .inner-hero .kicker,
 [data-page="services"] .inner-hero .kicker,
 [data-page="careers"] .inner-hero .kicker,
@@ -528,24 +238,7 @@ select:focus-visible {
 .studio-position > div > p + p {
   margin-top: 18px;
 }
-.project-feature {
-  color: #fdfaff;
-  min-height: 415px;
-  padding: clamp(24px, 6vw, 90px);
-  margin-bottom: 28px;
-  background:
-    linear-gradient(90deg, #0e0d23f7 8%, #17152ac3 40%, #20223825 100%),
-    url(projects/devisbat-live.webp) right center / cover,
-    #161228;
-}
-.project-feature .kicker,
-.project-feature p {
-  color: #e6dff7;
-}
-.project-feature p:not(.kicker) {
-  max-width: 32ch;
-  margin-block: 12px 18px;
-}
+
 .work-card .cover {
   background: #e6e0f2;
   border-radius: 2px;
@@ -588,17 +281,7 @@ select:focus-visible {
 [data-page="terms"] .inner-hero {
   padding-bottom: 20px;
 }
-@media (max-width: 940px) {
-  .refraction-content {
-    min-height: min(780px, max(590px, calc(100svh - 76px)));
-  }
-  .case-rail {
-    gap: 26px;
-  }
-  .case-stage {
-    padding: 18px;
-  }
-}
+
 @media (max-width: 760px) {
   .mast-in {
     height: 64px;
@@ -615,119 +298,24 @@ select:focus-visible {
     font-size: 0.76rem;
     gap: 6px;
   }
-  .refraction-content {
-    min-height: min(780px, max(620px, calc(100svh - 64px)));
-    justify-content: flex-end;
-    padding-block: 120px 100px;
-  }
-  .refraction-content h1 {
-    font-size: clamp(4.65rem, 13.5vw, 7.3rem);
-  }
-  .refraction-image {
-    background-position: 63% top;
-  }
-  .refraction-hero::after {
-    background:
-      linear-gradient(
-        0deg,
-        #090a18 5%,
-        #090a18f1 25%,
-        #0b0b1988 55%,
-        #0b0b1910 86%
-      ),
-      linear-gradient(90deg, #0b0b1999, transparent 60%);
-  }
-  .refraction-content .lede {
-    margin-block: 22px 20px;
-  }
-  .hero-caption {
-    bottom: 23px;
-    font-size: 0.62rem;
-  }
+
   .proof-line {
     padding-block: 18px;
   }
   .proof-line > span {
     width: 100%;
   }
-  .case-rail {
-    display: block;
-  }
-  .case-stage {
-    display: none;
-  }
-  .case-chapter {
-    min-height: 0;
-  }
-  .case-inline {
-    width: 100%;
-    display: block;
-    aspect-ratio: 1.53;
-    object-fit: cover;
-    margin-block: 15px;
-  }
-  .glass-sticky {
-    top: 64px;
-    height: min(700px, 78svh);
-    min-height: 435px;
-  }
-  .glass-copy {
-    padding-top: 38px;
-  }
-  .glass-copy h2 {
-    max-width: 10ch;
-    font-size: clamp(3.1rem, 9.8vw, 4.85rem);
-  }
-  .glass-copy p:last-child {
-    margin-top: 15px;
-  }
-  .glass-steps {
-    margin-top: -18vh;
-    padding-bottom: 10vh;
-  }
-  .glass-step {
-    width: min(100%, 470px);
-    min-height: 33vh;
-    margin-bottom: 10vh;
-  }
+
   .foot-brand {
     margin-bottom: 26px;
   }
 }
 @media (max-width: 400px) {
-  .refraction-content h1 {
-    font-size: 4.55rem;
-  }
-  .refraction-content .button {
-    padding-inline: 15px;
-    gap: 8px;
-  }
   .mast .brand-real {
     gap: 5px;
   }
-  .hero-caption > span {
-    display: none;
-  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .glass-sticky {
-    position: relative;
-    top: 0;
-    min-height: 0;
-    height: auto;
-  }
-  .glass-copy {
-    padding-block: 65px 125px;
-  }
-  .glass-steps {
-    margin-top: -65px;
-    padding-bottom: 24px;
-  }
-  .glass-step {
-    min-height: 0;
-    margin-bottom: 15px;
-  }
-}
+
 .astra-panel {
   width: min(460px, calc(100% - 32px));
   max-height: min(690px, calc(100dvh - 40px));
@@ -1029,14 +617,7 @@ select:focus-visible {
     bottom: 12px;
   }
 }
-.refraction-image {
-  transform: translate3d(
-      var(--px, 0px),
-      calc(var(--py, 0px) + var(--hero-scroll, 0px)),
-      0
-    )
-    scale(var(--hero-zoom, 1.015));
-}
+
 .astra-panel {
   max-width: none;
 }
@@ -1149,28 +730,7 @@ select:focus-visible {
     border-right: 0;
   }
 }
-[data-page="services"] .inner-hero {
-  background-image:
-    linear-gradient(90deg, #0b0b19f5, #0b0b197a 58%, #0b0b1918),
-    url(visual/glass-prisms.webp);
-}
-[data-page="careers"] .inner-hero {
-  background-image:
-    linear-gradient(90deg, #110d19f5, #190d18b5 55%, #15102422),
-    url(visual/design-studio.webp);
-}
-[data-page="pricing"] .inner-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: #fbf8ff;
-  padding: clamp(30px, 6vw, 90px);
-  margin-block: 18px 26px;
-  background:
-    linear-gradient(90deg, #0b0b19ff, #0b0b19d0 47%, #0c091a29),
-    url(visual/glass-prisms.webp) 70% center / cover,
-    #151324;
-}
+
 [data-page="pricing"] .inner-hero h1 {
   max-width: 10ch;
 }
@@ -1197,16 +757,7 @@ select:focus-visible {
 [data-page="astraquote"] .inner-hero p {
   color: #e5d9ff;
 }
-.app-login {
-  overflow: hidden;
-  padding: clamp(25px, 6vw, 105px);
-  margin-top: 24px;
-  background:
-    linear-gradient(110deg, #090817f2, #0b081b7f),
-    url(visual/glass-prisms.webp) 65% 40% / cover,
-    #16132a;
-  color: #f9f5ff;
-}
+
 .app-login > div:first-child p {
   color: #e7ddff;
 }
@@ -1233,5 +784,7 @@ select:focus-visible {
   }
 }
 @media (min-width: 1040px) {
-  .mast nav .portal-nav { display: inline; }
+  .mast nav .portal-nav {
+    display: inline;
+  }
 }
