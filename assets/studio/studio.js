@@ -111,28 +111,45 @@
       ".";
   const endpoint = "https://formsubmit.co/ajax/evolvixtechnology@gmail.com";
   async function sendMail(payload) {
+    const { _next, ...submission } = payload;
+    if (submission._honey) throw new Error("Unexpected form field.");
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ...payload, _captcha: "false" }),
+      body: JSON.stringify({
+        _captcha: "false",
+        _template: "table",
+        ...submission,
+      }),
       signal: AbortSignal.timeout(18000),
     });
-    if (!response.ok) throw Error("Delivery failed");
-    const result = await response.json();
-    if (String(result.success) !== "true") throw Error("Delivery failed");
+    const result = await response.json().catch(() => null);
+    if (!response.ok || String(result?.success) !== "true") {
+      throw new Error("The delivery service has not accepted the submission.");
+    }
   }
   const api = "https://evolnex-backend-nysg.onrender.com/api";
   window.Evolnex = { sendMail, api };
   for (const form of document.querySelectorAll("[data-send]")) {
+    const btn = form.querySelector("[type=submit]");
+    const status = form.querySelector("[role=status]");
+    const nativeSubmit = document.createElement("button");
+    nativeSubmit.type = "submit";
+    nativeSubmit.className = "text-link form-native-submit";
+    nativeSubmit.textContent = "Submit through FormSubmit ↗";
+    nativeSubmit.hidden = true;
+    form.append(nativeSubmit);
     form.onsubmit = async (e) => {
+      if (e.submitter === nativeSubmit) return;
       e.preventDefault();
-      const btn = form.querySelector("[type=submit]"),
-        status = form.querySelector("[role=status]");
+      if (btn.disabled) return;
+      nativeSubmit.hidden = true;
       btn.disabled = true;
       status.textContent = "Sending…";
+      status.dataset.state = "pending";
       try {
         await sendMail({
           ...Object.fromEntries(new FormData(form)),
@@ -145,9 +162,13 @@
         form.reset();
         status.textContent =
           form.dataset.message || "Your application has been received.";
+        status.dataset.state = "success";
       } catch {
         status.textContent =
+          form.dataset.failure ||
           "Delivery failed. Try again or email contact@evolnex.digital.";
+        status.dataset.state = "error";
+        nativeSubmit.hidden = false;
       } finally {
         btn.disabled = false;
       }

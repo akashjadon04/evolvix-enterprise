@@ -128,7 +128,11 @@ body {
       transparent 1px,
       transparent 11px
     ),
-    radial-gradient(ellipse at 50% 46%, #5b62ec, #242cb4 76%);
+    radial-gradient(
+      ellipse at 50% 46%,
+      var(--project-light, #5b62ec),
+      var(--project-ink, #242cb4) 76%
+    );
   z-index: -1;
 }
 .folio-desk {
@@ -222,34 +226,6 @@ body {
 .folio-ribbon span {
   font-size: 1.04rem;
 }
-.folio-tab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px 10px;
-  width: 12em;
-  position: absolute;
-  z-index: 6;
-  right: 3%;
-  top: 7%;
-  padding: 13px 11px 14px;
-  color: #1b2044;
-  border-top: 2px solid #2531a6;
-  border-bottom: 1px solid #7f7f9d6b;
-  transform: translateY(var(--desk-y, 0px)) rotate(7deg);
-  opacity: var(--desk-opacity, 1);
-}
-.folio-tab span:first-child {
-  width: 100%;
-  font: 0.68rem var(--mono);
-  text-transform: uppercase;
-}
-.folio-tab strong {
-  font:
-    italic 1.55rem/1 Instrument Editorial,
-    Georgia,
-    serif;
-}
 .folio-objects {
   position: absolute;
   inset: 0;
@@ -294,11 +270,11 @@ body {
   transform: translate3d(var(--side-x, 0px), var(--side-y, 0px), 0)
     rotate(12deg);
 }
-.folio-sample-bakery {
+.folio-sample-relay {
   width: clamp(140px, 25vw, 370px);
   bottom: 2%;
   right: 4%;
-  background: #f8e674;
+  background: #bce2d0;
   transform: translate3d(var(--side-x, 0px), var(--side-y, 0px), 0)
     rotate(-12deg);
 }
@@ -350,7 +326,7 @@ body {
   padding: 0 0.72%;
   border: 1px solid #2a3288;
   border-radius: 3px;
-  background: #bfc7fe;
+  background: var(--project-stock, #bfc7fe);
   box-shadow:
     0 3px 0 #797ebe,
     0 6px 0 #464a88,
@@ -722,9 +698,6 @@ body {
     font-size: 0.92rem;
     margin-bottom: 12px;
   }
-  .folio-tab {
-    display: none;
-  }
   .folio-start,
   .folio-object {
     width: 77%;
@@ -739,7 +712,7 @@ body {
     right: -5%;
     width: 37%;
   }
-  .folio-sample-bakery {
+  .folio-sample-relay {
     bottom: 28%;
     left: -8%;
     width: 36%;
@@ -1295,5 +1268,271 @@ body {
   .archive .work-card {
     grid-template-columns: minmax(90px, 0.85fr) minmax(0, 1.15fr);
     gap: 12px;
+  }
+}
+
+.folio-files {
+  position: absolute;
+  z-index: 6;
+  top: 6.5%;
+  right: 2.1%;
+  width: clamp(138px, 17.5vw, 235px);
+  transform: translateY(var(--desk-y, 0px)) rotate(4deg);
+  opacity: var(--desk-opacity, 1);
+  color: #1e2552;
+}
+.folio-files-label {
+  padding: 0 3px 7px;
+  color: #252950;
+  font: 690 0.67rem/1.2 var(--mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.folio-file-buttons {
+  display: grid;
+  gap: 4px;
+}
+.folio-file-buttons button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border: 1px solid #292e58;
+  border-radius: 1px 5px 5px 1px;
+  background: #f3eaca;
+  color: #1d2548;
+  box-shadow: 2px 2px #292e58;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 740;
+  font-size: clamp(0.72rem, 1vw, 0.91rem);
+  line-height: 1.13;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background-color 0.22s;
+}
+.folio-file-buttons button[data-folio-file="reach"] {
+  background: #ead0ed;
+}
+.folio-file-buttons button[data-folio-file="relay"] {
+  background: #c9e5d3;
+}
+.folio-file-buttons button:hover {
+  transform: translateX(-3px);
+}
+.folio-file-buttons button[aria-pressed="true"] {
+  transform: translateX(-7px);
+  background: #2b35be;
+  border-color: #1f2670;
+  color: #fff9e0;
+  box-shadow: 3px 3px #151a4a;
+}
+.folio-file-buttons button[data-folio-file="reach"][aria-pressed="true"] {
+  background: #61389a;
+}
+.folio-file-buttons button[data-folio-file="relay"][aria-pressed="true"] {
+  background: #14594d;
+}
+.folio-object {
+  transition: background-color 0.24s;
+}
+.folio-arrival-end .folio-ribbon {
+  white-space: normal;
+}
+.print-mint {
+  --stock: #bce2d0;
+  --angle: -2.2deg;
+}
+.live-index {
+  column-gap: clamp(8px, 2.3vw, 32px);
+}
+.live-index a {
+  font: 660 clamp(0.84rem, 1.38vw, 1.35rem) / 1.16 var(--display);
+  letter-spacing: -0.035em;
+}
+.live-index a span {
+  color: #3139a8;
+  font-size: 0.71em;
+}
+.live-index a:hover {
+  color: #3039b8;
+}
+.archive-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 12px;
+}
+.archive-link > span {
+  display: inline;
+  color: #4c4c66;
+  font: 0.68rem/1.1 var(--mono);
+}
+.archive .cover:hover {
+  box-shadow: 3px 5px #34346875;
+}
+.estimate-ticket.estimate-receipt {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #303669;
+  border-top: 5px double #303669;
+  background-image: radial-gradient(#79592831 0.55px, transparent 0.8px);
+  background-size: 4px 4px;
+}
+.estimate-ticket.estimate-receipt #estimate {
+  font-family:
+    Archivo Black,
+    var(--display);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  line-height: 1.04;
+}
+.estimate-ticket.estimate-receipt .estimate-request {
+  margin-top: 17px;
+}
+.estimate-enquiry-summary {
+  padding: 12px;
+  border: 1px solid #a49b8f;
+  background: #fbefc4;
+  margin-block: 0 18px;
+}
+.estimate-enquiry-summary strong {
+  font: 700 1.6rem/1.2 var(--display);
+}
+.estimate-enquiry-summary p {
+  margin-top: 6px;
+}
+.form-status[data-state="error"] {
+  color: #8a3032;
+}
+.form-status[data-state="success"] {
+  color: #225d41;
+}
+.form-trap[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .folio-files {
+    width: 100%;
+    right: 0;
+    top: 31%;
+    transform: translateY(var(--desk-y, 0px));
+  }
+  .folio-files-label {
+    font-size: 0.6rem;
+    padding-bottom: 5px;
+  }
+  .folio-file-buttons {
+    display: flex;
+    gap: 5px;
+  }
+  .folio-file-buttons button {
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 34px;
+    border-radius: 3px;
+    padding: 5px 6px;
+    font-size: 0.68rem;
+  }
+  .folio-file-buttons button[aria-pressed="true"],
+  .folio-file-buttons button:hover {
+    transform: translateY(-2px);
+  }
+  .folio-start,
+  .folio-object {
+    top: 54%;
+  }
+  .folio-sample-agency {
+    top: 42%;
+  }
+  .folio-sample-relay {
+    bottom: 29%;
+  }
+  .live-index a {
+    font-size: 0.96rem;
+  }
+}
+@media (max-width: 370px) {
+  .folio-files {
+    top: 30%;
+  }
+  .folio-file-buttons button span {
+    display: none;
+  }
+}
+.relay-routing {
+  margin-block: 20px 14px;
+}
+.routing-label {
+  color: #e5e5ff;
+  font: 600 0.72rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.routing-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 9px 14px;
+}
+.routing-choices button {
+  background: #2d328f;
+  border: 1px solid #b3baf7;
+  border-radius: 3px;
+  color: #fff9ef;
+  font-size: 0.81rem;
+  padding: 6px 10px;
+}
+.routing-choices button[aria-pressed="true"] {
+  background: #fcdf84;
+  color: #252243;
+  border-color: #fcdf84;
+}
+.routing-receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  background: #f1eded;
+  color: #233053;
+  border-left: 4px solid #4fae91;
+  box-shadow: 3px 4px #161b60;
+  padding: 12px 14px;
+}
+.routing-receipt[data-route-type="review"] {
+  border-left-color: #edb952;
+}
+.routing-receipt small,
+.routing-receipt strong {
+  display: block;
+}
+.routing-receipt small {
+  text-transform: uppercase;
+  font: 0.69rem var(--mono);
+  color: #464976;
+}
+.routing-receipt p {
+  color: #353959;
+  font-size: 0.86rem;
+  line-height: 1.36;
+  margin-top: 5px;
+}
+.routing-arrow {
+  color: #4659a4;
+  font-size: 1.4rem;
+}
+@media (max-width: 470px) {
+  .routing-receipt {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .routing-arrow {
+    display: inline-block;
+    transform: rotate(90deg);
+    justify-self: start;
+    margin-left: 4px;
   }
 }

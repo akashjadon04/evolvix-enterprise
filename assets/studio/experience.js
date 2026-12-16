@@ -11,6 +11,21 @@
     });
   }
 
+  const routingCases = [...document.querySelectorAll("[data-routing-case]")];
+  for (const button of routingCases) {
+    button.addEventListener("click", () => {
+      for (const item of routingCases) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      const { channel, message, decision, reason, routeType } = button.dataset;
+      document.querySelector("#routing-channel").textContent = channel;
+      document.querySelector("#routing-message").textContent = message;
+      document.querySelector("#routing-decision").textContent = decision;
+      document.querySelector("#routing-reason").textContent = reason;
+      document.querySelector(".routing-receipt").dataset.routeType = routeType;
+    });
+  }
+
   for (const print of document.querySelectorAll(".project-print")) {
     const toggle = print.querySelector(".print-toggle");
     const front = print.querySelector(".print-front");
@@ -41,6 +56,68 @@
   const cover = sequence.querySelector(".folio-desk");
   const openFolio = sequence.querySelectorAll("[data-folio-open]");
   const arrival = sequence.querySelector(".folio-arrival");
+  const files = [...sequence.querySelectorAll("[data-folio-file]")];
+  const mainImage = object.querySelector(".folio-shot");
+  const fileStatus = document.querySelector("#folio-file-status");
+  const selected = {
+    kind: document.querySelector("#folio-project-kind"),
+    title: document.querySelector("#folio-project-title"),
+    description: document.querySelector("#folio-project-description"),
+    link: document.querySelector("#folio-project-link"),
+    name: document.querySelector("#folio-plate-name"),
+    domain: object.querySelector(".folio-url"),
+    caption: document.querySelector("#folio-plate-kind"),
+  };
+  let openingFile = 0;
+
+  async function chooseFile(button) {
+    const ticket = ++openingFile;
+    const file = button.dataset;
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const poster = new Image();
+    poster.src = file.image;
+    try {
+      await poster.decode();
+    } catch {
+      if (ticket === openingFile)
+        fileStatus.textContent =
+          "The project preview could not load. Try again.";
+      return;
+    }
+    if (ticket !== openingFile) return;
+    for (const tab of files)
+      tab.setAttribute("aria-pressed", String(tab === button));
+    selected.kind.textContent = file.label;
+    selected.title.textContent = file.name + ".";
+    selected.description.textContent = file.tagline;
+    selected.link.href = file.href;
+    selected.link.firstElementChild.textContent = file.action;
+    selected.name.textContent = file.name;
+    selected.domain.textContent = file.domain;
+    selected.caption.textContent = file.label;
+    mainImage.src = file.image;
+    sequence.style.setProperty("--project-ink", file.ink);
+    sequence.style.setProperty("--project-light", file.light);
+    sequence.style.setProperty("--project-stock", file.stock);
+    if (motion.matches) {
+      for (const link of openFolio) link.href = "#" + file.folioFile + "-print";
+    }
+    fileStatus.textContent =
+      file.name + " selected. Open the folio to see the project.";
+    if (!motion.matches) {
+      mainImage.getAnimations().forEach((animation) => animation.cancel());
+      mainImage.animate(
+        [
+          { opacity: 0.28, clipPath: "inset(0 0 22% 0)" },
+          { opacity: 1, clipPath: "inset(0)" },
+        ],
+        { duration: 340, easing: "cubic-bezier(.2,.65,.28,1)" },
+      );
+    }
+  }
+
+  for (const button of files)
+    button.addEventListener("click", () => chooseFile(button));
   const process = document.querySelector(".process-spread");
   const sheets = [...process.querySelectorAll(".process-sheet")];
   const finePointer = matchMedia("(pointer: fine)");
@@ -161,12 +238,28 @@
 
   function motionPreference() {
     sequence.classList.toggle("is-moving", !motion.matches);
-    for (const link of openFolio)
-      link.href = motion.matches ? "#work" : "#project-file";
+    const activeFile = files.find(
+      (button) => button.getAttribute("aria-pressed") === "true",
+    );
+    for (const link of openFolio) {
+      link.href = motion.matches
+        ? "#" + activeFile.dataset.folioFile + "-print"
+        : "#project-file";
+    }
     if (motion.matches) {
       geometry = null;
       object.style.removeProperty("transform");
-      sequence.removeAttribute("style");
+      for (const prop of [
+        "--ink-fill",
+        "--desk-opacity",
+        "--desk-y",
+        "--loose-opacity",
+        "--side-x",
+        "--side-y",
+        "--arrival-opacity",
+      ]) {
+        sequence.style.removeProperty(prop);
+      }
       show(cover, true);
       show(arrival, false);
     } else {

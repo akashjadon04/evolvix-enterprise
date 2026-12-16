@@ -8,6 +8,7 @@
       ecom: [31500, 56000],
       seo: [10500, 21000],
     };
+    const requestForm = document.querySelector("#estimate-request form");
     function estimate() {
       const { service, scale, time } = priceForm.elements;
       const [low, high] = ranges[service.value],
@@ -22,6 +23,20 @@
       const choices = [service, scale, time]
         .map((el) => el.selectedOptions[0].textContent)
         .join(" · ");
+      if (requestForm) {
+        for (const [field, current] of Object.entries({
+          project_type: service.selectedOptions[0].textContent,
+          project_scale: scale.selectedOptions[0].textContent,
+          timeline: time.selectedOptions[0].textContent,
+          estimate: value,
+          billing: unit,
+        })) {
+          requestForm.elements[field].defaultValue = current;
+        }
+        document.querySelector("#request-range").textContent = value;
+        document.querySelector("#request-summary").textContent =
+          choices + " · " + unit;
+      }
       document.querySelector("#estimate-note").textContent =
         unit + " · Final scope confirmed with the studio.";
       document.querySelector("#brief-link").href =
@@ -173,8 +188,9 @@
       } else {
         h.textContent = "Prepare your report";
         const f = document.createElement("form");
+        f.method = "post";
         f.innerHTML =
-          '<label>Name or company<input name="name" autocomplete="name" required></label><label>Work email<input type="email" name="email" autocomplete="email" required></label><label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label><p class="hint">Your answers and contact details will be shared with the studio.</p><button class="button" type="submit">Generate report ↗</button>';
+          '<div hidden aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div><label>Name or company<input name="name" autocomplete="name" maxlength="160" required></label><label>Work email<input type="email" name="email" autocomplete="email" required></label><label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="45" required></label><p class="hint">Your answers and contact details will be shared with the studio.</p><button class="button" type="submit">Generate report ↗</button>';
         for (const [key, val] of Object.entries(contact))
           f.elements[key].value = val;
         f.oninput = () => {
@@ -183,6 +199,8 @@
         f.onsubmit = (e) => {
           e.preventDefault();
           contact = Object.fromEntries(new FormData(f));
+          if (contact._honey) return;
+          delete contact._honey;
           report();
         };
         audit.append(f);
@@ -255,6 +273,9 @@
       retry.className = "text-link";
       audit.append(retry);
       async function deliver() {
+        if (retry.disabled) return;
+        retry.disabled = true;
+        restart.disabled = true;
         retry.hidden = true;
         status.textContent = "Sending your answers to the studio…";
         const crm = async () => {
@@ -283,6 +304,8 @@
             ? "Your answers have been sent to the studio."
             : "Your report is ready. Studio delivery is incomplete.";
         retry.hidden = mailDone && crmDone;
+        retry.disabled = false;
+        restart.disabled = false;
       }
       retry.onclick = deliver;
       deliver();
@@ -290,50 +313,89 @@
     render();
   }
   const playbook = document.querySelector("#playbook-form");
-  if (playbook)
-    playbook.onsubmit = async (e) => {
-      e.preventDefault();
-      const button = playbook.querySelector("button"),
-        status = playbook.querySelector("[role=status]");
+  if (playbook) {
+    const button = playbook.querySelector('[type="submit"]');
+    const status = playbook.querySelector("[role=status]");
+    const retry = document.querySelector("#retry-playbook-request");
+    let pendingEmail = "";
+    const notified = new Set();
+    const sections = [
+      [
+        "1 / Establish a baseline",
+        "Choose one customer journey. Record the number of people who enter it, complete it, and return. Identify the point where the most people leave.",
+      ],
+      [
+        "2 / Make the offer clear",
+        "State who the product serves, the problem it solves, and the action a visitor should take. Validate the wording with actual customer questions.",
+      ],
+      [
+        "3 / Improve the experience",
+        "Test the key journey on a phone and with a keyboard. Reduce loading delays, unnecessary form fields, and ambiguity at the point of purchase.",
+      ],
+      [
+        "4 / Automate a repeatable task",
+        "Choose a manual task with stable inputs. Build a small pilot, keep a human review step, and measure the time saved against the baseline.",
+      ],
+      [
+        "5 / Review results",
+        "Compare qualified leads, activation, revenue, or time saved each week. Expand improvements with measurable results and record the next experiment.",
+      ],
+    ];
+    async function notify(email) {
+      if (notified.has(email)) return;
+      await window.Evolnex.sendMail({
+        email,
+        _subject: "Growth playbook request",
+      });
+      notified.add(email);
+    }
+    playbook.onsubmit = async (event) => {
+      event.preventDefault();
+      if (button.disabled || retry.disabled) return;
+      const email = playbook.elements.email.value.trim();
+      if (playbook.elements._honey.value) return;
       button.disabled = true;
-      const sections = [
-        [
-          "1 / Establish a baseline",
-          "Choose one customer journey. Record the number of people who enter it, complete it, and return. Identify the point where the most people leave.",
-        ],
-        [
-          "2 / Make the offer clear",
-          "State who the product serves, the problem it solves, and the action a visitor should take. Validate the wording with actual customer questions.",
-        ],
-        [
-          "3 / Improve the experience",
-          "Test the key journey on a phone and with a keyboard. Reduce loading delays, unnecessary form fields, and ambiguity at the point of purchase.",
-        ],
-        [
-          "4 / Automate a repeatable task",
-          "Choose a manual task with stable inputs. Build a small pilot, keep a human review step, and measure the time saved against the baseline.",
-        ],
-        [
-          "5 / Review results",
-          "Compare qualified leads, activation, revenue, or time saved each week. Expand improvements with measurable results and record the next experiment.",
-        ],
-      ];
+      retry.hidden = true;
+      status.dataset.state = "pending";
+      status.textContent = "Preparing your PDF…";
+      const [download, delivery] = await Promise.allSettled([
+        pdf("Digital growth playbook", sections, "Evolnex_Growth_Playbook"),
+        notify(email),
+      ]);
+      const downloaded = download.status === "fulfilled";
+      const delivered = delivery.status === "fulfilled";
+      pendingEmail = delivered ? "" : email;
+      if (downloaded) {
+        status.textContent = delivered
+          ? "Playbook downloaded."
+          : "Playbook downloaded. The studio notification could not be delivered.";
+      } else {
+        status.textContent = delivered
+          ? "Your request was received. Try downloading the PDF again."
+          : "The PDF and studio notification could not finish. Please try again.";
+      }
+      status.dataset.state = downloaded && delivered ? "success" : "error";
+      retry.hidden = delivered;
+      button.disabled = false;
+    };
+    retry.onclick = async () => {
+      if (!pendingEmail || retry.disabled || button.disabled) return;
+      retry.disabled = true;
+      status.dataset.state = "pending";
+      status.textContent = "Retrying studio delivery…";
       try {
-        await pdf(
-          "Digital growth playbook",
-          sections,
-          "Evolnex_Growth_Playbook",
-        );
-        status.textContent = "Playbook downloaded.";
-        await window.Evolnex.sendMail({
-          email: playbook.elements.email.value,
-          _subject: "Growth playbook request",
-        });
+        await notify(pendingEmail);
+        pendingEmail = "";
+        retry.hidden = true;
+        status.dataset.state = "success";
+        status.textContent = "The studio received your playbook request.";
       } catch {
+        status.dataset.state = "error";
         status.textContent =
-          "The download or studio delivery could not finish. Please try again.";
+          "The studio notification could not be delivered. Please retry.";
       } finally {
-        button.disabled = false;
+        retry.disabled = false;
       }
     };
+  }
 })();

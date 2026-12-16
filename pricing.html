@@ -171,13 +171,22 @@
             </select></label
           >
         </form>
-        <section aria-live="polite" class="estimate-ticket">
+        <section class="estimate-ticket estimate-receipt">
           <p class="kicker">Planning estimate</p>
-          <h2 id="estimate"></h2>
-          <p id="estimate-note"></p>
+          <h2 aria-live="polite" id="estimate">₹14,000 – ₹24,500</h2>
+          <p id="estimate-note">
+            One-time project · Final scope confirmed with the studio.
+          </p>
           <a class="button light" href="/contact.html" id="brief-link"
             >Discuss this estimate ↗</a
           >
+          <button
+            class="folio-ribbon estimate-request"
+            data-open="estimate-request"
+            type="button"
+          >
+            Send this scope to Evolnex <span aria-hidden="true">↗</span>
+          </button>
         </section>
       </section>
       <section class="band split">
@@ -289,6 +298,9 @@
           ><a href="/client-portal.html">Client portal</a
           ><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a
           ><button data-open="assistant">Ask Astra</button>
+          <button data-open="audit-request" type="button">
+            Free website review
+          </button>
         </div>
         <div class="colophon">
           <span>New Delhi, India</span
@@ -296,6 +308,166 @@
         </div>
       </div>
     </footer>
+    <dialog id="audit-request">
+      <button aria-label="Close audit request" class="close" type="button">
+        ×
+      </button>
+      <p class="kicker">Website review</p>
+      <h2>Request a free review.</h2>
+      <p>
+        Share your website and the studio will review speed, search visibility,
+        and conversion friction.
+      </p>
+      <form
+        action="https://formsubmit.co/evolvixtechnology@gmail.com"
+        data-failure="Your details are still in the form. Please try again or email contact@evolnex.digital."
+        data-message="Your audit request has been received."
+        data-send="Free website review"
+        method="post"
+      >
+        <input
+          autocomplete="off"
+          name="_subject"
+          type="hidden"
+          value="Free website review"
+        /><input
+          autocomplete="off"
+          name="_captcha"
+          type="hidden"
+          value="false"
+        /><input
+          autocomplete="off"
+          name="_template"
+          type="hidden"
+          value="table"
+        /><input
+          autocomplete="off"
+          name="_next"
+          type="hidden"
+          value="https://evolnex.digital/success"
+        />
+        <div aria-hidden="true" class="form-trap" hidden="">
+          <label
+            >Leave blank<input autocomplete="off" name="_honey" tabindex="-1"
+          /></label>
+        </div>
+        <label
+          >Work email<input
+            autocomplete="email"
+            name="email"
+            required=""
+            type="email" /></label
+        ><label
+          >Phone number<input
+            autocomplete="tel"
+            maxlength="45"
+            name="phone"
+            required=""
+            type="tel" /></label
+        ><label
+          >Website<input autocomplete="url" name="website" type="url" /></label
+        ><button class="button" type="submit">
+          Request a review <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </dialog>
+    <dialog id="estimate-request">
+      <button aria-label="Close estimate request" class="close" type="button">
+        ×
+      </button>
+      <p class="kicker">Project estimator</p>
+      <h2>Discuss this scope.</h2>
+      <div class="estimate-enquiry-summary">
+        <strong id="request-range">₹14,000 – ₹24,500</strong>
+        <p id="request-summary">
+          High-performance website · MVP / Foundation · Standard
+        </p>
+      </div>
+      <form
+        action="https://formsubmit.co/evolvixtechnology@gmail.com"
+        data-failure="Your details are still in the form. Please try again or email contact@evolnex.digital."
+        data-message="Your estimate and contact details have been sent."
+        data-send="Project estimate request"
+        method="post"
+      >
+        <input
+          autocomplete="off"
+          name="_subject"
+          type="hidden"
+          value="Project estimate request"
+        /><input
+          autocomplete="off"
+          name="_captcha"
+          type="hidden"
+          value="false"
+        /><input
+          autocomplete="off"
+          name="_template"
+          type="hidden"
+          value="table"
+        /><input
+          autocomplete="off"
+          name="_next"
+          type="hidden"
+          value="https://evolnex.digital/success"
+        />
+        <div aria-hidden="true" class="form-trap" hidden="">
+          <label
+            >Leave blank<input autocomplete="off" name="_honey" tabindex="-1"
+          /></label>
+        </div>
+        <input
+          autocomplete="off"
+          name="project_type"
+          type="hidden"
+          value="High-performance website"
+        /><input
+          autocomplete="off"
+          name="project_scale"
+          type="hidden"
+          value="MVP / Foundation"
+        /><input
+          autocomplete="off"
+          name="timeline"
+          type="hidden"
+          value="Standard · 1–2 months"
+        /><input
+          autocomplete="off"
+          name="estimate"
+          type="hidden"
+          value="₹14,000 – ₹24,500"
+        /><input
+          autocomplete="off"
+          name="billing"
+          type="hidden"
+          value="One-time project"
+        /><label
+          >Name<input
+            autocomplete="name"
+            maxlength="160"
+            name="name"
+            required="" /></label
+        ><label
+          >Work email<input
+            autocomplete="email"
+            name="email"
+            required=""
+            type="email" /></label
+        ><label
+          >Project notes <span class="hint">(optional)</span
+          ><textarea
+            autocomplete="off"
+            maxlength="4000"
+            name="message"
+            rows="3"
+          ></textarea></label
+        ><button class="button" type="submit">
+          Send estimate request <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </dialog>
     <dialog id="finder">
       <button aria-label="Close search" class="close">×</button>
       <p class="kicker">Site directory</p>

@@ -11,3 +11,9 @@ The same-origin assistant route connects to the existing hosted Astra Flash API.
 ## Workspaces
 
 Install the Express backend dependencies with `npm ci` from the backend directory before starting it on a new platform. The backend uses an adjacent SQLite database and uploads directory. Keep them on persistent storage when deploying the service.
+
+## Public forms
+
+Project briefs, website review requests, career applications, estimate requests, and playbook requests use the site's existing FormSubmit recipient. The growth audit sends to both FormSubmit and the existing leads CRM. AJAX forms wait for an accepted response, preserve inputs on failure, and offer the native FormSubmit route when AJAX delivery fails. The estimator and revenue calculator run locally. Astra and signed-in workspace forms use their own APIs.
+
+The portfolio showcases six verified live deployments. Relay's preview uses the real workspace layout with sample conversations. The external link opens the private sign-in.

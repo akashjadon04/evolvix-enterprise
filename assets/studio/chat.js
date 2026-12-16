@@ -260,7 +260,7 @@
         question,
       )
     ) {
-      return "Relevant examples include DevisBat for quotes and invoicing, ReachForever for the agency experience, and The Bake Stories for wholesale ordering. Browse [selected work](/case-studies.html) and tell me which kind of project is closest to yours.";
+      return "Explore DevisBat for quotes and invoicing, ReachForever for the agency website, Evolnex Relay for support routing, Astra AI for the AI workspace, AstraQuote for lead intelligence, or Titan Rail for an interactive systems launch. The [project archive](/case-studies.html) links to their live sites and workspaces.";
     }
     if (
       /\b(audit|conversion|seo|traffic|growth|performance|improve)\b/.test(
