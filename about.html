@@ -1,31 +1,32 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>The studio · Evolnex</title>
     <meta
+      content="Meet the New Delhi software engineering studio behind Evolnex."
       name="description"
-      content="Meet the New Delhi software engineering studio behind Evolnex."
     />
-    <link rel="canonical" href="https://evolnex.digital/about" />
-    <meta property="og:title" content="The studio · Evolnex" />
+    <link href="https://evolnex.digital/about" rel="canonical" />
+    <meta content="The studio · Evolnex" property="og:title" />
     <meta
+      content="Meet the New Delhi software engineering studio behind Evolnex."
       property="og:description"
-      content="Meet the New Delhi software engineering studio behind Evolnex."
     />
     <meta
-      property="og:image"
       content="https://evolnex.digital/assets/evolnex-og.svg"
+      property="og:image"
     />
-    <meta name="theme-color" content="#f6f4eb" />
-    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <meta content="#0b0b19" name="theme-color" />
+    <link href="/assets/studio/studio.css" rel="stylesheet" />
     <link
-      rel="preload"
-      href="/assets/studio/vendor/bricolage.woff2"
       as="font"
+      crossorigin=""
+      href="/assets/studio/vendor/bricolage.woff2"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <script type="application/ld+json">
       {
@@ -87,42 +88,48 @@
         ]
       }
     </script>
+    <link href="/assets/evolnex.webp" rel="icon" />
+    <link href="/assets/studio/immersive.css" rel="stylesheet" />
+    <script defer="" src="/assets/studio/experience.js"></script>
+    <script defer="" src="/assets/studio/chat.js"></script>
   </head>
-  <body class="">
+  <body class="" data-page="about">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="mast">
       <div class="mast-in">
-        <a href="/" aria-label="Evolnex home"
-          ><span class="wordmark"
-            ><i aria-hidden="true"><b></b><b></b><b></b></i>Evolnex<span
-              class="logo-dot"
-              >.</span
-            ></span
+        <a aria-label="Evolnex home" href="/"
+          ><span class="wordmark brand-real"
+            ><img
+              alt=""
+              height="40"
+              src="/assets/evolnex.webp"
+              width="40"
+            /><span>Evolnex</span></span
           ></a
         >
-        <nav id="nav" aria-label="Primary">
+        <nav aria-label="Primary" id="nav">
           <a href="/services.html">Services</a
           ><a href="/case-studies.html">Work</a
           ><a href="/pricing.html">Pricing</a
-          ><a href="/about.html" aria-current="page">Studio</a
+          ><a aria-current="page" href="/about.html">Studio</a
           ><a class="mobile-only" href="/client-portal.html">Client portal</a>
         </nav>
         <div class="mast-actions">
           <button
+            aria-label="Search the site"
             class="searchbtn"
             data-open="finder"
-            aria-label="Search the site"
           >
             <span aria-hidden="true">⌕</span></button
           ><a class="button small" href="/contact.html"
             >Start a project <span aria-hidden="true">↗</span></a
-          ><button class="menubtn" aria-controls="nav" aria-expanded="false">
+          ><button aria-controls="nav" aria-expanded="false" class="menubtn">
             Menu
           </button>
         </div>
       </div>
     </header>
-    <main id="main-content" class="wrap">
+    <main class="wrap" id="main-content">
       <header class="inner-hero">
         <p class="kicker">The studio / New Delhi</p>
         <h1>Engineering with intent.</h1>
@@ -132,26 +139,24 @@
           beneath it.
         </p>
       </header>
-      <section class="band about-profile">
-        <div class="portrait">
-          <img
-            src="/assets/studio/projects/akash.webp"
-            alt="Akash Jadon"
-            loading="lazy"
-          />
+      <section class="band split studio-position">
+        <div>
+          <p class="kicker">The Evolnex approach</p>
+          <h2>Design and engineering in the same room.</h2>
         </div>
         <div>
-          <p class="kicker">Studio profile</p>
-          <h2>Akash Jadon</h2>
           <p class="lede">
-            The studio builds commercial software and develops its own
-            engineering tools. Those two practices meet in the work we ship for
-            clients.
+            Evolnex is a product engineering studio based in New Delhi. The
+            studio builds commercial software for clients and develops its own
+            systems for AI, lead intelligence, and operations.
           </p>
-          <a
-            class="text-link"
-            href="/case-studies.html?category=Studio%20systems"
-            >Browse studio systems <span aria-hidden="true">↗</span></a
+          <p>
+            Those two practices meet on every build. Design decisions are shaped
+            by what the software has to do. Engineering decisions are tested
+            against what people have to accomplish.
+          </p>
+          <a class="text-link" href="/#method"
+            >See how we work<span aria-hidden="true">↗</span></a
           >
         </div>
       </section>
@@ -166,25 +171,25 @@
         <figure class="comparison">
           <div class="comparison-stage">
             <img
-              src="/assets/studio/assembly-closed.webp"
               alt="Assembled Evolnex computing module"
               loading="lazy"
+              src="/assets/studio/assembly-closed.webp"
             /><img
-              class="comparison-front"
-              src="/assets/studio/assembly.webp"
               alt="Exploded view showing the circuit board and heat sink"
+              class="comparison-front"
               loading="lazy"
-            /><span class="comparison-divider" aria-hidden="true"></span>
+              src="/assets/studio/assembly.webp"
+            /><span aria-hidden="true" class="comparison-divider"></span>
           </div>
           <figcaption>
             <span>Exploded</span
             ><label
               >Compare the two views<input
-                type="range"
-                value="50"
-                min="0"
+                data-compare=""
                 max="100"
-                data-compare /></label
+                min="0"
+                type="range"
+                value="50" /></label
             ><span>Assembled</span>
           </figcaption>
         </figure>
@@ -241,9 +246,63 @@
           >
         </div>
       </section>
+      <section class="band split">
+        <div>
+          <p class="kicker">Working together</p>
+          <h2>The work behind the work.</h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              Start with the problem.<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              We map the people, the bottleneck and the decisions the product
+              must make easier. The output is a brief with a measurable launch
+              target.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Make the hard part tangible.<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              We put the critical interaction in front of the people who will
+              use it. The prototype gives the team a way to agree on the
+              experience before building the whole thing.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Build the experience and its engine.<span aria-hidden="true"
+                >+</span
+              >
+            </summary>
+            <p>
+              Interface, APIs, storage and integrations are tested together. The
+              product can be measured from first paint through the workflow that
+              runs behind it.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Ship, measure, and refine.<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              We validate the live release, document what the team owns, and use
+              real usage to prioritise what happens next.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
     <footer class="foot">
       <div class="wrap">
+        <a aria-label="Evolnex home" class="foot-brand brand-real" href="/"
+          ><img alt="" height="40" src="/assets/evolnex.webp" width="40" /><span
+            >Evolnex</span
+          ></a
+        >
         <div class="foot-top">
           <div>
             <p class="kicker">Evolnex Technologies</p>
@@ -270,39 +329,106 @@
       </div>
     </footer>
     <dialog id="finder">
-      <button class="close" aria-label="Close search">×</button>
+      <button aria-label="Close search" class="close">×</button>
       <p class="kicker">Site directory</p>
       <h2>Find a page or tool</h2>
       <label
         >Search<input
-          type="search"
           id="find-input"
           placeholder="Try pricing, audit, or portal"
+          type="search"
       /></label>
       <div id="find-list"></div>
     </dialog>
-    <dialog id="assistant">
-      <button class="close" aria-label="Close assistant">×</button>
-      <p class="kicker">Studio assistant</p>
-      <h2>Ask Astra.</h2>
-      <p>Explore services, project costs, and your next step.</p>
-      <div class="chips">
-        <button data-ask="Which service fits my project?">Find a service</button
-        ><button data-ask="How much does a website cost?">
-          Estimate a budget
+    <dialog class="astra-panel" id="assistant">
+      <header class="astra-header">
+        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <div>
+          <h2>Astra</h2>
+          <p id="astra-mode">Evolnex studio assistant</p>
+        </div>
+        <button class="astra-new" type="button">
+          New chat <span aria-hidden="true">＋</span>
+        </button>
+        <button aria-label="Close Astra" class="close" type="button">×</button>
+      </header>
+      <div class="astra-toolbar">
+        <label
+          >History
+          <select aria-label="Saved chats" id="astra-history"></select
+        ></label>
+        <button
+          aria-controls="astra-transfer"
+          aria-expanded="false"
+          class="astra-transfer"
+          type="button"
+        >
+          Manage
         </button>
       </div>
-      <div class="thread" aria-live="polite"></div>
-      <form method="post" id="ask-form">
-        <label
-          >Your question<input
-            name="question"
-            required
-            maxlength="2000" /></label
-        ><button class="button">Ask Astra ↗</button>
+      <div class="astra-transfer-menu" hidden="" id="astra-transfer">
+        <button id="astra-export" type="button">Export chats ↓</button>
+        <button id="astra-import" type="button">Import chats ↑</button>
+        <input
+          accept="application/json,.json"
+          hidden=""
+          id="astra-import-file"
+          type="file"
+        />
+      </div>
+      <div class="astra-conversation">
+        <div class="astra-empty">
+          <span aria-hidden="true" class="astra-orb"></span>
+          <h3>Where should we start?</h3>
+          <p>
+            Tell me what you’re building. I can help with scope, cost, tools, or
+            finding the right service.
+          </p>
+          <div class="astra-prompts">
+            <button
+              data-ask="What would it cost to build a SaaS MVP?"
+              type="button"
+            >
+              Price a SaaS MVP ↗
+            </button>
+            <button
+              data-ask="Where should I start with workflow automation?"
+              type="button"
+            >
+              Plan an automation ↗
+            </button>
+            <button data-ask="Show me a project you shipped." type="button">
+              Explore the work ↗
+            </button>
+          </div>
+        </div>
+        <div
+          aria-label="Conversation"
+          aria-live="polite"
+          class="astra-messages"
+          id="astra-messages"
+          role="log"
+        ></div>
+      </div>
+      <form id="ask-form" method="post">
+        <label class="visually-hidden" for="astra-question"
+          >Your question</label
+        >
+        <textarea
+          id="astra-question"
+          maxlength="2000"
+          name="question"
+          placeholder="Ask Astra about your project…"
+          required=""
+          rows="1"
+        ></textarea>
+        <button aria-label="Send message" type="submit">↑</button>
       </form>
+      <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
-    <button class="ask-fab" data-open="assistant"><i></i> Ask Astra</button>
-    <script src="/assets/studio/studio.js" defer></script>
+    <button class="ask-fab" data-open="assistant">
+      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+    </button>
+    <script defer="" src="/assets/studio/studio.js"></script>
   </body>
 </html>

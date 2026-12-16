@@ -1,31 +1,32 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Pricing &amp; estimator · Evolnex</title>
     <meta
+      content="Calculate a project estimate and model the annual return."
       name="description"
-      content="Calculate a project estimate and model the annual return."
     />
-    <link rel="canonical" href="https://evolnex.digital/pricing" />
-    <meta property="og:title" content="Pricing &amp; estimator · Evolnex" />
+    <link href="https://evolnex.digital/pricing" rel="canonical" />
+    <meta content="Pricing &amp; estimator · Evolnex" property="og:title" />
     <meta
+      content="Calculate a project estimate and model the annual return."
       property="og:description"
-      content="Calculate a project estimate and model the annual return."
     />
     <meta
-      property="og:image"
       content="https://evolnex.digital/assets/evolnex-og.svg"
+      property="og:image"
     />
-    <meta name="theme-color" content="#f6f4eb" />
-    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <meta content="#0b0b19" name="theme-color" />
+    <link href="/assets/studio/studio.css" rel="stylesheet" />
     <link
-      rel="preload"
-      href="/assets/studio/vendor/bricolage.woff2"
       as="font"
+      crossorigin=""
+      href="/assets/studio/vendor/bricolage.woff2"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <script type="application/ld+json">
       {
@@ -87,42 +88,48 @@
         ]
       }
     </script>
+    <link href="/assets/evolnex.webp" rel="icon" />
+    <link href="/assets/studio/immersive.css" rel="stylesheet" />
+    <script defer="" src="/assets/studio/experience.js"></script>
+    <script defer="" src="/assets/studio/chat.js"></script>
   </head>
-  <body class="">
+  <body class="" data-page="pricing">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="mast">
       <div class="mast-in">
-        <a href="/" aria-label="Evolnex home"
-          ><span class="wordmark"
-            ><i aria-hidden="true"><b></b><b></b><b></b></i>Evolnex<span
-              class="logo-dot"
-              >.</span
-            ></span
+        <a aria-label="Evolnex home" href="/"
+          ><span class="wordmark brand-real"
+            ><img
+              alt=""
+              height="40"
+              src="/assets/evolnex.webp"
+              width="40"
+            /><span>Evolnex</span></span
           ></a
         >
-        <nav id="nav" aria-label="Primary">
+        <nav aria-label="Primary" id="nav">
           <a href="/services.html">Services</a
           ><a href="/case-studies.html">Work</a
-          ><a href="/pricing.html" aria-current="page">Pricing</a
+          ><a aria-current="page" href="/pricing.html">Pricing</a
           ><a href="/about.html">Studio</a
           ><a class="mobile-only" href="/client-portal.html">Client portal</a>
         </nav>
         <div class="mast-actions">
           <button
+            aria-label="Search the site"
             class="searchbtn"
             data-open="finder"
-            aria-label="Search the site"
           >
             <span aria-hidden="true">⌕</span></button
           ><a class="button small" href="/contact.html"
             >Start a project <span aria-hidden="true">↗</span></a
-          ><button class="menubtn" aria-controls="nav" aria-expanded="false">
+          ><button aria-controls="nav" aria-expanded="false" class="menubtn">
             Menu
           </button>
         </div>
       </div>
     </header>
-    <main id="main-content" class="wrap">
+    <main class="wrap" id="main-content">
       <header class="inner-hero">
         <p class="kicker">Project planning</p>
         <h1>Price your build.</h1>
@@ -139,7 +146,7 @@
               <option value="site">High-performance website</option>
               <option value="saas">Custom SaaS platform</option>
               <option value="ecom">E-commerce platform</option>
-              <option value="seo">SEO & growth campaign</option>
+              <option value="seo">SEO &amp; growth campaign</option>
             </select></label
           ><label
             >Project scale<select name="scale">
@@ -155,11 +162,11 @@
             </select></label
           >
         </form>
-        <section class="estimate-ticket" aria-live="polite">
+        <section aria-live="polite" class="estimate-ticket">
           <p class="kicker">Planning estimate</p>
           <h2 id="estimate"></h2>
           <p id="estimate-note"></p>
-          <a id="brief-link" class="button light" href="/contact.html"
+          <a class="button light" href="/contact.html" id="brief-link"
             >Discuss this estimate ↗</a
           >
         </section>
@@ -174,16 +181,16 @@
           <label
             >Average deal value (USD)<input
               id="deal-value"
-              type="number"
               min="0"
               step="any"
+              type="number"
               value="1000"
           /></label>
           <p>Additional revenue per year</p>
           <strong
+            aria-live="polite"
             class="number"
             id="annual-revenue"
-            aria-live="polite"
           ></strong>
         </div>
       </section>
@@ -197,7 +204,7 @@
             <p>Marketing websites, landing pages, and web experiences.</p>
           </article>
           <article>
-            <h3>SaaS & platforms</h3>
+            <h3>SaaS &amp; platforms</h3>
             <p>Applications with accounts, payments, and business workflows.</p>
           </article>
           <article>
@@ -206,9 +213,55 @@
           </article>
         </div>
       </section>
+      <section class="band split">
+        <div>
+          <p class="kicker">Project terms</p>
+          <h2>What shapes the final quote.</h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              What does the estimate include?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              The range reflects the project category, scope and timeline you
+              select. A proposal details integration, design, engineering,
+              testing and launch work for your specific brief.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can you split a larger project into phases?<span
+                aria-hidden="true"
+                >+</span
+              >
+            </summary>
+            <p>
+              Yes. A prototype or first production release can establish the
+              highest-risk workflow before expanding into the full platform.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I compare options before booking?<span aria-hidden="true"
+                >+</span
+              >
+            </summary>
+            <p>
+              Use the estimator to compare scopes. Discuss this estimate passes
+              the selected scope and INR range into the project brief.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
     <footer class="foot">
       <div class="wrap">
+        <a aria-label="Evolnex home" class="foot-brand brand-real" href="/"
+          ><img alt="" height="40" src="/assets/evolnex.webp" width="40" /><span
+            >Evolnex</span
+          ></a
+        >
         <div class="foot-top">
           <div>
             <p class="kicker">Evolnex Technologies</p>
@@ -235,40 +288,107 @@
       </div>
     </footer>
     <dialog id="finder">
-      <button class="close" aria-label="Close search">×</button>
+      <button aria-label="Close search" class="close">×</button>
       <p class="kicker">Site directory</p>
       <h2>Find a page or tool</h2>
       <label
         >Search<input
-          type="search"
           id="find-input"
           placeholder="Try pricing, audit, or portal"
+          type="search"
       /></label>
       <div id="find-list"></div>
     </dialog>
-    <dialog id="assistant">
-      <button class="close" aria-label="Close assistant">×</button>
-      <p class="kicker">Studio assistant</p>
-      <h2>Ask Astra.</h2>
-      <p>Explore services, project costs, and your next step.</p>
-      <div class="chips">
-        <button data-ask="Which service fits my project?">Find a service</button
-        ><button data-ask="How much does a website cost?">
-          Estimate a budget
+    <dialog class="astra-panel" id="assistant">
+      <header class="astra-header">
+        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <div>
+          <h2>Astra</h2>
+          <p id="astra-mode">Evolnex studio assistant</p>
+        </div>
+        <button class="astra-new" type="button">
+          New chat <span aria-hidden="true">＋</span>
+        </button>
+        <button aria-label="Close Astra" class="close" type="button">×</button>
+      </header>
+      <div class="astra-toolbar">
+        <label
+          >History
+          <select aria-label="Saved chats" id="astra-history"></select
+        ></label>
+        <button
+          aria-controls="astra-transfer"
+          aria-expanded="false"
+          class="astra-transfer"
+          type="button"
+        >
+          Manage
         </button>
       </div>
-      <div class="thread" aria-live="polite"></div>
-      <form method="post" id="ask-form">
-        <label
-          >Your question<input
-            name="question"
-            required
-            maxlength="2000" /></label
-        ><button class="button">Ask Astra ↗</button>
+      <div class="astra-transfer-menu" hidden="" id="astra-transfer">
+        <button id="astra-export" type="button">Export chats ↓</button>
+        <button id="astra-import" type="button">Import chats ↑</button>
+        <input
+          accept="application/json,.json"
+          hidden=""
+          id="astra-import-file"
+          type="file"
+        />
+      </div>
+      <div class="astra-conversation">
+        <div class="astra-empty">
+          <span aria-hidden="true" class="astra-orb"></span>
+          <h3>Where should we start?</h3>
+          <p>
+            Tell me what you’re building. I can help with scope, cost, tools, or
+            finding the right service.
+          </p>
+          <div class="astra-prompts">
+            <button
+              data-ask="What would it cost to build a SaaS MVP?"
+              type="button"
+            >
+              Price a SaaS MVP ↗
+            </button>
+            <button
+              data-ask="Where should I start with workflow automation?"
+              type="button"
+            >
+              Plan an automation ↗
+            </button>
+            <button data-ask="Show me a project you shipped." type="button">
+              Explore the work ↗
+            </button>
+          </div>
+        </div>
+        <div
+          aria-label="Conversation"
+          aria-live="polite"
+          class="astra-messages"
+          id="astra-messages"
+          role="log"
+        ></div>
+      </div>
+      <form id="ask-form" method="post">
+        <label class="visually-hidden" for="astra-question"
+          >Your question</label
+        >
+        <textarea
+          id="astra-question"
+          maxlength="2000"
+          name="question"
+          placeholder="Ask Astra about your project…"
+          required=""
+          rows="1"
+        ></textarea>
+        <button aria-label="Send message" type="submit">↑</button>
       </form>
+      <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
-    <button class="ask-fab" data-open="assistant"><i></i> Ask Astra</button>
-    <script src="/assets/studio/studio.js" defer></script>
-    <script defer src="/assets/studio/tools.js"></script>
+    <button class="ask-fab" data-open="assistant">
+      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+    </button>
+    <script defer="" src="/assets/studio/studio.js"></script>
+    <script defer="" src="/assets/studio/tools.js"></script>
   </body>
 </html>

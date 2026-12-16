@@ -1,32 +1,33 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Client workspace · Evolnex</title>
     <meta
+      content="Follow the build, review agreements and invoices, and talk directly with the studio."
       name="description"
-      content="Follow the build, review agreements and invoices, and talk directly with the studio."
     />
-    <link rel="canonical" href="https://evolnex.digital/client-portal" />
-    <meta property="og:title" content="Client workspace · Evolnex" />
+    <link href="https://evolnex.digital/client-portal" rel="canonical" />
+    <meta content="Client workspace · Evolnex" property="og:title" />
     <meta
+      content="Follow the build, review agreements and invoices, and talk directly with the studio."
       property="og:description"
-      content="Follow the build, review agreements and invoices, and talk directly with the studio."
     />
     <meta
-      property="og:image"
       content="https://evolnex.digital/assets/evolnex-og.svg"
+      property="og:image"
     />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f6f4eb" />
-    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <meta content="noindex" name="robots" />
+    <meta content="#0b0b19" name="theme-color" />
+    <link href="/assets/studio/studio.css" rel="stylesheet" />
     <link
-      rel="preload"
-      href="/assets/studio/vendor/bricolage.woff2"
       as="font"
+      crossorigin=""
+      href="/assets/studio/vendor/bricolage.woff2"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <script type="application/ld+json">
       {
@@ -88,20 +89,26 @@
         ]
       }
     </script>
+    <link href="/assets/evolnex.webp" rel="icon" />
+    <link href="/assets/studio/immersive.css" rel="stylesheet" />
+    <script defer="" src="/assets/studio/experience.js"></script>
+    <script defer="" src="/assets/studio/chat.js"></script>
   </head>
-  <body class="workspace-page">
+  <body class="workspace-page" data-page="client-portal">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="mast">
       <div class="mast-in">
-        <a href="/" aria-label="Evolnex home"
-          ><span class="wordmark"
-            ><i aria-hidden="true"><b></b><b></b><b></b></i>Evolnex<span
-              class="logo-dot"
-              >.</span
-            ></span
+        <a aria-label="Evolnex home" href="/"
+          ><span class="wordmark brand-real"
+            ><img
+              alt=""
+              height="40"
+              src="/assets/evolnex.webp"
+              width="40"
+            /><span>Evolnex</span></span
           ></a
         >
-        <nav id="nav" aria-label="Primary">
+        <nav aria-label="Primary" id="nav">
           <a href="/services.html">Services</a
           ><a href="/case-studies.html">Work</a
           ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
@@ -109,21 +116,21 @@
         </nav>
         <div class="mast-actions">
           <button
+            aria-label="Search the site"
             class="searchbtn"
             data-open="finder"
-            aria-label="Search the site"
           >
             <span aria-hidden="true">⌕</span></button
           ><a class="button small" href="/contact.html"
             >Start a project <span aria-hidden="true">↗</span></a
-          ><button class="menubtn" aria-controls="nav" aria-expanded="false">
+          ><button aria-controls="nav" aria-expanded="false" class="menubtn">
             Menu
           </button>
         </div>
       </div>
     </header>
-    <main id="main-content" class="wrap">
-      <section id="auth" class="app-login">
+    <main class="wrap" id="main-content">
+      <section class="app-login" id="auth">
         <div>
           <p class="kicker">Evolnex / Workspaces</p>
           <h1>Client workspace.</h1>
@@ -134,17 +141,23 @@
         </div>
         <div class="paper">
           <h2>Sign in</h2>
-          <form method="post" class="app-form" id="login">
+          <form class="app-form" id="login" method="post">
             <label
-              >Email address<input type="email" name="email" required /></label
+              >Email address<input
+                name="email"
+                required=""
+                type="email" /></label
             ><label
-              >Password<input type="password" name="password" required /></label
+              >Password<input
+                name="password"
+                required=""
+                type="password" /></label
             ><button class="button">Sign in ↗</button>
             <p role="status"></p>
           </form>
         </div>
       </section>
-      <div id="workspace" data-kind="client" hidden>
+      <div data-kind="client" hidden="" id="workspace">
         <header class="app-title">
           <p class="kicker">Evolnex / Workspaces</p>
           <h1>Client workspace.</h1>
@@ -153,82 +166,82 @@
             <button class="text-link" id="logout">Sign out</button>
           </div>
         </header>
-        <p role="status" id="app-status"></p>
+        <p id="app-status" role="status"></p>
         <div class="app-frame">
-          <nav class="app-rail" aria-label="Workspace sections">
-            <button data-tab="overview" aria-pressed="true">
+          <nav aria-label="Workspace sections" class="app-rail">
+            <button aria-pressed="true" data-tab="overview">
               Project roadmap</button
-            ><button data-tab="documents" aria-pressed="false">
-              Invoices & agreements</button
-            ><button data-tab="vault" aria-pressed="false">Project files</button
-            ><button data-tab="performance" aria-pressed="false">
+            ><button aria-pressed="false" data-tab="documents">
+              Invoices &amp; agreements</button
+            ><button aria-pressed="false" data-tab="vault">Project files</button
+            ><button aria-pressed="false" data-tab="performance">
               Performance</button
-            ><button data-tab="messages" aria-pressed="false">
+            ><button aria-pressed="false" data-tab="messages">
               Studio messages</button
-            ><button data-tab="astra" aria-pressed="false">Ask Astra</button
-            ><button data-tab="priority" aria-pressed="false">
+            ><button aria-pressed="false" data-tab="astra">Ask Astra</button
+            ><button aria-pressed="false" data-tab="priority">
               Priority support
             </button>
           </nav>
           <div class="app-panels">
-            <section id="overview" class="app-panel">
+            <section class="app-panel" id="overview">
               <h2>Project roadmap</h2>
-              <div id="project-summary" class="stats"></div>
+              <div class="stats" id="project-summary"></div>
               <ol class="roadmap">
-                <li>Architecture & Design</li>
+                <li>Architecture &amp; Design</li>
                 <li>Core Engineering</li>
-                <li>QA & Security Audit</li>
+                <li>QA &amp; Security Audit</li>
                 <li>Production Launch</li>
               </ol>
             </section>
-            <section id="documents" class="app-panel" hidden>
-              <h2>Invoices & agreements</h2>
+            <section class="app-panel" hidden="" id="documents">
+              <h2>Invoices &amp; agreements</h2>
               <div id="docs-list"></div>
             </section>
-            <section id="vault" class="app-panel" hidden>
+            <section class="app-panel" hidden="" id="vault">
               <h2>Project files</h2>
               <div id="file-list"></div>
             </section>
-            <section id="performance" class="app-panel" hidden>
+            <section class="app-panel" hidden="" id="performance">
               <h2>Performance</h2>
               <p>Current Lighthouse performance target for your project.</p>
               <strong class="number" id="score"></strong
-              ><meter id="score-meter" min="0" max="100"></meter>
+              ><meter id="score-meter" max="100" min="0"></meter>
             </section>
-            <section id="messages" class="app-panel" hidden>
+            <section class="app-panel" hidden="" id="messages">
               <h2>Studio messages</h2>
-              <div id="message-list" class="thread"></div>
-              <form method="post" class="app-form" id="message-form">
+              <div class="thread" id="message-list"></div>
+              <form class="app-form" id="message-form" method="post">
                 <label
                   >Your message<input
-                    type="text"
                     name="message"
-                    required /></label
+                    required=""
+                    type="text" /></label
                 ><button class="button">Send message ↗</button>
                 <p role="status"></p>
               </form>
             </section>
-            <section id="astra" class="app-panel" hidden>
+            <section class="app-panel" hidden="" id="astra">
               <h2>Ask Astra</h2>
               <p>
                 Ask the studio assistant about your project, services, or
                 technical questions.
               </p>
-              <button data-open="assistant" class="button">
+              <button class="button" data-open="assistant">
                 Open Astra ↗
               </button>
             </section>
-            <section id="priority" class="app-panel" hidden>
+            <section class="app-panel" hidden="" id="priority">
               <h2>Priority support</h2>
               <p>
                 Describe the production issue and its impact. The studio
                 receives it in your project message thread.
               </p>
-              <form method="post" class="app-form" id="priority-form">
+              <form class="app-form" id="priority-form" method="post">
                 <label
                   >Incident details<textarea
                     name="message"
-                    required
+                    required=""
                   ></textarea></label
                 ><button class="button">Send priority ticket ↗</button>
                 <p role="status"></p>
@@ -240,6 +253,11 @@
     </main>
     <footer class="foot">
       <div class="wrap">
+        <a aria-label="Evolnex home" class="foot-brand brand-real" href="/"
+          ><img alt="" height="40" src="/assets/evolnex.webp" width="40" /><span
+            >Evolnex</span
+          ></a
+        >
         <div class="foot-top">
           <div>
             <p class="kicker">Evolnex Technologies</p>
@@ -266,40 +284,107 @@
       </div>
     </footer>
     <dialog id="finder">
-      <button class="close" aria-label="Close search">×</button>
+      <button aria-label="Close search" class="close">×</button>
       <p class="kicker">Site directory</p>
       <h2>Find a page or tool</h2>
       <label
         >Search<input
-          type="search"
           id="find-input"
           placeholder="Try pricing, audit, or portal"
+          type="search"
       /></label>
       <div id="find-list"></div>
     </dialog>
-    <dialog id="assistant">
-      <button class="close" aria-label="Close assistant">×</button>
-      <p class="kicker">Studio assistant</p>
-      <h2>Ask Astra.</h2>
-      <p>Explore services, project costs, and your next step.</p>
-      <div class="chips">
-        <button data-ask="Which service fits my project?">Find a service</button
-        ><button data-ask="How much does a website cost?">
-          Estimate a budget
+    <dialog class="astra-panel" id="assistant">
+      <header class="astra-header">
+        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <div>
+          <h2>Astra</h2>
+          <p id="astra-mode">Evolnex studio assistant</p>
+        </div>
+        <button class="astra-new" type="button">
+          New chat <span aria-hidden="true">＋</span>
+        </button>
+        <button aria-label="Close Astra" class="close" type="button">×</button>
+      </header>
+      <div class="astra-toolbar">
+        <label
+          >History
+          <select aria-label="Saved chats" id="astra-history"></select
+        ></label>
+        <button
+          aria-controls="astra-transfer"
+          aria-expanded="false"
+          class="astra-transfer"
+          type="button"
+        >
+          Manage
         </button>
       </div>
-      <div class="thread" aria-live="polite"></div>
-      <form method="post" id="ask-form">
-        <label
-          >Your question<input
-            name="question"
-            required
-            maxlength="2000" /></label
-        ><button class="button">Ask Astra ↗</button>
+      <div class="astra-transfer-menu" hidden="" id="astra-transfer">
+        <button id="astra-export" type="button">Export chats ↓</button>
+        <button id="astra-import" type="button">Import chats ↑</button>
+        <input
+          accept="application/json,.json"
+          hidden=""
+          id="astra-import-file"
+          type="file"
+        />
+      </div>
+      <div class="astra-conversation">
+        <div class="astra-empty">
+          <span aria-hidden="true" class="astra-orb"></span>
+          <h3>Where should we start?</h3>
+          <p>
+            Tell me what you’re building. I can help with scope, cost, tools, or
+            finding the right service.
+          </p>
+          <div class="astra-prompts">
+            <button
+              data-ask="What would it cost to build a SaaS MVP?"
+              type="button"
+            >
+              Price a SaaS MVP ↗
+            </button>
+            <button
+              data-ask="Where should I start with workflow automation?"
+              type="button"
+            >
+              Plan an automation ↗
+            </button>
+            <button data-ask="Show me a project you shipped." type="button">
+              Explore the work ↗
+            </button>
+          </div>
+        </div>
+        <div
+          aria-label="Conversation"
+          aria-live="polite"
+          class="astra-messages"
+          id="astra-messages"
+          role="log"
+        ></div>
+      </div>
+      <form id="ask-form" method="post">
+        <label class="visually-hidden" for="astra-question"
+          >Your question</label
+        >
+        <textarea
+          id="astra-question"
+          maxlength="2000"
+          name="question"
+          placeholder="Ask Astra about your project…"
+          required=""
+          rows="1"
+        ></textarea>
+        <button aria-label="Send message" type="submit">↑</button>
       </form>
+      <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
-    <button class="ask-fab" data-open="assistant"><i></i> Ask Astra</button>
-    <script src="/assets/studio/studio.js" defer></script>
-    <script defer src="/assets/studio/workspace.js"></script>
+    <button class="ask-fab" data-open="assistant">
+      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+    </button>
+    <script defer="" src="/assets/studio/studio.js"></script>
+    <script defer="" src="/assets/studio/workspace.js"></script>
   </body>
 </html>

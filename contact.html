@@ -1,31 +1,32 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Contact · Evolnex</title>
     <meta
+      content="Send Evolnex a project brief or contact the studio in New Delhi."
       name="description"
-      content="Send Evolnex a project brief or contact the studio in New Delhi."
     />
-    <link rel="canonical" href="https://evolnex.digital/contact" />
-    <meta property="og:title" content="Contact · Evolnex" />
+    <link href="https://evolnex.digital/contact" rel="canonical" />
+    <meta content="Contact · Evolnex" property="og:title" />
     <meta
+      content="Send Evolnex a project brief or contact the studio in New Delhi."
       property="og:description"
-      content="Send Evolnex a project brief or contact the studio in New Delhi."
     />
     <meta
-      property="og:image"
       content="https://evolnex.digital/assets/evolnex-og.svg"
+      property="og:image"
     />
-    <meta name="theme-color" content="#f6f4eb" />
-    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <meta content="#0b0b19" name="theme-color" />
+    <link href="/assets/studio/studio.css" rel="stylesheet" />
     <link
-      rel="preload"
-      href="/assets/studio/vendor/bricolage.woff2"
       as="font"
+      crossorigin=""
+      href="/assets/studio/vendor/bricolage.woff2"
+      rel="preload"
       type="font/woff2"
-      crossorigin
     />
     <script type="application/ld+json">
       {
@@ -87,20 +88,26 @@
         ]
       }
     </script>
+    <link href="/assets/evolnex.webp" rel="icon" />
+    <link href="/assets/studio/immersive.css" rel="stylesheet" />
+    <script defer="" src="/assets/studio/experience.js"></script>
+    <script defer="" src="/assets/studio/chat.js"></script>
   </head>
-  <body class="">
+  <body class="" data-page="contact">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="mast">
       <div class="mast-in">
-        <a href="/" aria-label="Evolnex home"
-          ><span class="wordmark"
-            ><i aria-hidden="true"><b></b><b></b><b></b></i>Evolnex<span
-              class="logo-dot"
-              >.</span
-            ></span
+        <a aria-label="Evolnex home" href="/"
+          ><span class="wordmark brand-real"
+            ><img
+              alt=""
+              height="40"
+              src="/assets/evolnex.webp"
+              width="40"
+            /><span>Evolnex</span></span
           ></a
         >
-        <nav id="nav" aria-label="Primary">
+        <nav aria-label="Primary" id="nav">
           <a href="/services.html">Services</a
           ><a href="/case-studies.html">Work</a
           ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
@@ -108,20 +115,20 @@
         </nav>
         <div class="mast-actions">
           <button
+            aria-label="Search the site"
             class="searchbtn"
             data-open="finder"
-            aria-label="Search the site"
           >
             <span aria-hidden="true">⌕</span></button
           ><a class="button small" href="/contact.html"
             >Start a project <span aria-hidden="true">↗</span></a
-          ><button class="menubtn" aria-controls="nav" aria-expanded="false">
+          ><button aria-controls="nav" aria-expanded="false" class="menubtn">
             Menu
           </button>
         </div>
       </div>
     </header>
-    <main id="main-content" class="wrap">
+    <main class="wrap" id="main-content">
       <header class="inner-hero">
         <p class="kicker">Project enquiries</p>
         <h1>Tell us what’s next.</h1>
@@ -139,38 +146,82 @@
             >contact@evolnex.digital ↗</a
           >
           <p>
-            <button data-open="audit-request" class="text-link">
+            <button class="text-link" data-open="audit-request">
               Request a free review ↗
             </button>
           </p>
         </aside>
-        <form method="post" class="paper" data-send="Project enquiry" data-success="redirect">
+        <form
+          class="paper"
+          data-send="Project enquiry"
+          data-success="redirect"
+          method="post"
+        >
           <h2>Project brief</h2>
           <div class="field-row">
-            <label>Full name<input type="text" name="name" required /></label
+            <label>Full name<input name="name" required="" type="text" /></label
             ><label
-              >Work email<input type="email" name="email" required
+              >Work email<input name="email" required="" type="email"
             /></label>
           </div>
           <div class="field-row">
-            <label>Phone number<input type="tel" name="phone" required /></label
-            ><label>Company or brand<input type="text" name="company" /></label>
+            <label
+              >Phone number<input name="phone" required="" type="tel" /></label
+            ><label>Company or brand<input name="company" type="text" /></label>
           </div>
           <label
-            >Project details & budget<textarea
+            >Project details &amp; budget<textarea
               name="message"
+              required=""
               rows="5"
-              required
             ></textarea></label
           ><button class="button" type="submit">
             Send project brief <span>↗</span>
           </button>
-          <p role="status" class="form-status"></p>
+          <p class="form-status" role="status"></p>
         </form>
+      </section>
+      <section class="band split">
+        <div>
+          <p class="kicker">After you submit</p>
+          <h2>What happens next.</h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              We read the brief<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              The studio reviews the business problem, desired launch, and the
+              systems the work needs to connect to.
+            </p>
+          </details>
+          <details>
+            <summary>We clarify scope<span aria-hidden="true">+</span></summary>
+            <p>
+              We use an initial call to separate immediate work from later
+              phases and identify the decisions that need evidence.
+            </p>
+          </details>
+          <details>
+            <summary>
+              We propose a path<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              You receive the scope, dependencies, delivery milestones, and a
+              quote for review.
+            </p>
+          </details>
+        </div>
       </section>
     </main>
     <footer class="foot">
       <div class="wrap">
+        <a aria-label="Evolnex home" class="foot-brand brand-real" href="/"
+          ><img alt="" height="40" src="/assets/evolnex.webp" width="40" /><span
+            >Evolnex</span
+          ></a
+        >
         <div class="foot-top">
           <div>
             <p class="kicker">Evolnex Technologies</p>
@@ -197,60 +248,128 @@
       </div>
     </footer>
     <dialog id="audit-request">
-      <button class="close" aria-label="Close audit request">×</button>
+      <button aria-label="Close audit request" class="close">×</button>
       <p class="kicker">Website review</p>
       <h2>Request a free review.</h2>
       <p>
         Share your website and the studio will review its speed, search
         visibility, and conversion friction.
       </p>
-      <form method="post"
-        data-send="Free website review"
+      <form
         data-message="Your audit request has been received."
+        data-send="Free website review"
+        method="post"
       >
-        <label>Work email<input type="email" name="email" required /></label
-        ><label>Phone number<input type="tel" name="phone" required /></label
-        ><label>Website<input type="url" name="website" /></label
+        <label>Work email<input name="email" required="" type="email" /></label
+        ><label>Phone number<input name="phone" required="" type="tel" /></label
+        ><label>Website<input name="website" type="url" /></label
         ><button class="button" type="submit">
           Request a review <span>↗</span>
         </button>
-        <p role="status" class="form-status"></p>
+        <p class="form-status" role="status"></p>
       </form>
     </dialog>
     <dialog id="finder">
-      <button class="close" aria-label="Close search">×</button>
+      <button aria-label="Close search" class="close">×</button>
       <p class="kicker">Site directory</p>
       <h2>Find a page or tool</h2>
       <label
         >Search<input
-          type="search"
           id="find-input"
           placeholder="Try pricing, audit, or portal"
+          type="search"
       /></label>
       <div id="find-list"></div>
     </dialog>
-    <dialog id="assistant">
-      <button class="close" aria-label="Close assistant">×</button>
-      <p class="kicker">Studio assistant</p>
-      <h2>Ask Astra.</h2>
-      <p>Explore services, project costs, and your next step.</p>
-      <div class="chips">
-        <button data-ask="Which service fits my project?">Find a service</button
-        ><button data-ask="How much does a website cost?">
-          Estimate a budget
+    <dialog class="astra-panel" id="assistant">
+      <header class="astra-header">
+        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <div>
+          <h2>Astra</h2>
+          <p id="astra-mode">Evolnex studio assistant</p>
+        </div>
+        <button class="astra-new" type="button">
+          New chat <span aria-hidden="true">＋</span>
+        </button>
+        <button aria-label="Close Astra" class="close" type="button">×</button>
+      </header>
+      <div class="astra-toolbar">
+        <label
+          >History
+          <select aria-label="Saved chats" id="astra-history"></select
+        ></label>
+        <button
+          aria-controls="astra-transfer"
+          aria-expanded="false"
+          class="astra-transfer"
+          type="button"
+        >
+          Manage
         </button>
       </div>
-      <div class="thread" aria-live="polite"></div>
-      <form method="post" id="ask-form">
-        <label
-          >Your question<input
-            name="question"
-            required
-            maxlength="2000" /></label
-        ><button class="button">Ask Astra ↗</button>
+      <div class="astra-transfer-menu" hidden="" id="astra-transfer">
+        <button id="astra-export" type="button">Export chats ↓</button>
+        <button id="astra-import" type="button">Import chats ↑</button>
+        <input
+          accept="application/json,.json"
+          hidden=""
+          id="astra-import-file"
+          type="file"
+        />
+      </div>
+      <div class="astra-conversation">
+        <div class="astra-empty">
+          <span aria-hidden="true" class="astra-orb"></span>
+          <h3>Where should we start?</h3>
+          <p>
+            Tell me what you’re building. I can help with scope, cost, tools, or
+            finding the right service.
+          </p>
+          <div class="astra-prompts">
+            <button
+              data-ask="What would it cost to build a SaaS MVP?"
+              type="button"
+            >
+              Price a SaaS MVP ↗
+            </button>
+            <button
+              data-ask="Where should I start with workflow automation?"
+              type="button"
+            >
+              Plan an automation ↗
+            </button>
+            <button data-ask="Show me a project you shipped." type="button">
+              Explore the work ↗
+            </button>
+          </div>
+        </div>
+        <div
+          aria-label="Conversation"
+          aria-live="polite"
+          class="astra-messages"
+          id="astra-messages"
+          role="log"
+        ></div>
+      </div>
+      <form id="ask-form" method="post">
+        <label class="visually-hidden" for="astra-question"
+          >Your question</label
+        >
+        <textarea
+          id="astra-question"
+          maxlength="2000"
+          name="question"
+          placeholder="Ask Astra about your project…"
+          required=""
+          rows="1"
+        ></textarea>
+        <button aria-label="Send message" type="submit">↑</button>
       </form>
+      <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
-    <button class="ask-fab" data-open="assistant"><i></i> Ask Astra</button>
-    <script src="/assets/studio/studio.js" defer></script>
+    <button class="ask-fab" data-open="assistant">
+      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+    </button>
+    <script defer="" src="/assets/studio/studio.js"></script>
   </body>
 </html>

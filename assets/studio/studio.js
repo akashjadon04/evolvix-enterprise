@@ -26,7 +26,12 @@
       if (other !== dialog) other.close();
     }
     if (!dialog.open) dialog.showModal();
-    dialog.querySelector("input")?.focus();
+    if (id === "assistant") {
+      if (matchMedia("(pointer: fine)").matches)
+        dialog.querySelector("textarea").focus();
+    } else {
+      dialog.querySelector("input")?.focus();
+    }
   }
   document
     .querySelectorAll("[data-open]")
@@ -154,104 +159,4 @@
       }
     };
   }
-  const form = document.querySelector("#ask-form"),
-    thread = document.querySelector(".thread");
-  let history = [];
-  try {
-    history = JSON.parse(sessionStorage.getItem("studio-astra") || "[]").slice(
-      -10,
-    );
-  } catch {}
-  function bubble(role, content) {
-    const p = document.createElement("p");
-    p.className = role;
-    p.textContent = content;
-    thread.append(p);
-    thread.scrollTop = thread.scrollHeight;
-  }
-  history.forEach((m) => bubble(m.role, m.content));
-  function guide(text) {
-    if (/lead|swiss|astraquote/i.test(text))
-      return [
-        "Open AstraQuote to filter Swiss trade companies by canton, size, and fit score.",
-        "AstraQuote lead explorer",
-        "/astraquote/",
-      ];
-    if (/price|cost|budget|estimate/i.test(text))
-      return [
-        "Website projects start at ₹14,000. Your scope and timeline change the range. Use the estimator to price your build.",
-        "Project estimator",
-        "/pricing.html",
-      ];
-    if (/file|contract|invoice|portal/i.test(text))
-      return [
-        "Your client workspace contains project updates, files, agreements, and invoices.",
-        "Client workspace",
-        "/client-portal.html",
-      ];
-    if (/service|fit|growth|automation|traffic|conversion/i.test(text))
-      return [
-        "The growth audit uses your business type, revenue band, bottleneck, and goal to suggest a starting point.",
-        "Start the growth audit",
-        "/index.html#audit",
-      ];
-    return [
-      "The studio guide can help you explore services, pricing, and project examples. Send the team a brief for a tailored answer.",
-      "Contact the studio",
-      "/contact.html",
-    ];
-  }
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const input = form.elements.question,
-      question = input.value.trim();
-    if (!question || form.dataset.busy) return;
-    form.dataset.busy = "1";
-    input.value = "";
-    bubble("user", question);
-    const btn = form.querySelector("button");
-    btn.disabled = true;
-    btn.textContent = "Thinking…";
-    const messages = [...history, { role: "user", content: question }].slice(
-      -10,
-    );
-    try {
-      const res = await fetch(api + "/assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages }),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!res.ok) throw Error();
-      const { reply } = await res.json();
-      if (!reply) throw Error();
-      bubble("assistant", reply);
-      history = [...messages, { role: "assistant", content: reply }].slice(-10);
-    } catch {
-      const [reply, text, url] = guide(question);
-      bubble("assistant", "Studio guide · " + reply);
-      const a = document.createElement("a");
-      a.href = url;
-      a.textContent = text + " ↗";
-      thread.lastChild.append(document.createElement("br"), a);
-      history = [...messages, { role: "assistant", content: reply }].slice(-10);
-    } finally {
-      try {
-        sessionStorage.setItem("studio-astra", JSON.stringify(history));
-      } catch {}
-      delete form.dataset.busy;
-      btn.disabled = false;
-      btn.textContent = "Ask Astra ↗";
-      input.focus();
-    }
-  };
-  document.querySelectorAll("[data-ask]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (!form.dataset.busy) {
-          form.elements.question.value = b.dataset.ask;
-          form.requestSubmit();
-        }
-      }),
-  );
 })();
