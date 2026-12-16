@@ -16,6 +16,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+require('./assistant')(app);
+
 // Setup Uploads Directory
 const uploadDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadDir)) {
@@ -224,8 +226,16 @@ app.get('/api/contracts', authenticateToken, (req, res) => {
 app.post('/api/contracts/:id/sign', authenticateToken, (req, res) => {
     if (req.user.role !== 'client') return res.status(403).json({ error: 'Only clients can sign' });
     db.run("UPDATE contracts SET is_signed = 1 WHERE id = ? AND client_id = ?", [req.params.id, req.user.id], function(err) {
-        db.run("UPDATE users SET contract_status = 'Signed' WHERE id = ?", [req.user.id]);
-        res.json({ success: true });
+        if (err) return res.status(500).json({ error: 'Could not sign agreement' });
+        if (!this.changes) return res.status(404).json({ error: 'Agreement not found' });
+        db.run(
+            "UPDATE users SET contract_status = CASE WHEN EXISTS (SELECT 1 FROM contracts WHERE client_id = ? AND is_signed = 0) THEN 'Pending' ELSE 'Signed' END WHERE id = ?",
+            [req.user.id, req.user.id],
+            (updateErr) => {
+                if (updateErr) return res.status(500).json({ error: 'Could not update agreement status' });
+                res.json({ success: true });
+            }
+        );
     });
 });
 
@@ -324,9 +334,15 @@ app.get('/api/admin/leads/export', authenticateToken, isAdmin, (req, res) => {
         if (err) return res.status(500).json({ error: err.message });
         
         let csv = 'ID,Name,Email,Phone,Business Type,Revenue,Bottleneck,Date\n';
-        rows.forEach(r => {
-            csv += `${r.id},"${r.name}","${r.email}","${r.phone}","${r.business_type}","${r.revenue}","${r.bottleneck}","${r.created_at}"\n`;
-        });
+        const cell = value => {
+            let text = String(value ?? '');
+            if (/^[=+@\-\t\r]/.test(text)) text = "'" + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        };
+        for (const row of rows) {
+            csv += [row.id, row.name, row.email, row.phone, row.business_type,
+                row.revenue, row.bottleneck, row.created_at].map(cell).join(',') + '\n';
+        }
         
         res.header('Content-Type', 'text/csv');
         res.attachment('evolnex_leads_backup.csv');

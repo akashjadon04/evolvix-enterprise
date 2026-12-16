@@ -1,647 +1,350 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-<head>
-<!-- Google Analytics 4 (Global Tag) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-X1Y2Z3W4V5"></script>
-<script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-X1Y2Z3W4V5');
-    </script>
-<link href="assets/evolnex.webp" rel="icon" type="image/webp"/>
-<meta content="https://evolnex.digital/admin-dashboard" property="og:url"/>
-<meta content="business.business" property="og:type"/>
-<meta content="summary_large_image" name="twitter:card"/>
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Evolnex Technologies | Elite Digital Studio HQ</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-
-/* SAFE AUDIT FIX STYLES */
-.evl-disp-none { display: none; }
-.evl-disp-none-center { display:none; text-align:center; padding:40px 0; }
-.evl-disp-block-bold { display:block; font-size:inherit; font-weight:bold; margin:inherit; }
-
-
-        :root {
-            --bg-base: #020617;
-            --bg-surface: #0f172a;
-            --border-glow: #1e293b;
-            --text-primary:#f0f0f0;
-            --text-secondary: #94a3b8;
-            --accent: #38bdf8;
-            --accent-dark: #0284c7;
-            --accent-glow: 0 0 20px rgba(56, 189, 248, 0.4);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg-base); color: var(--text-primary); overflow: hidden; }
-        
-        /* Layout */
-        .layout { display: flex; height: 100vh; display: none; }
-        .sidebar { width: 280px; background: var(--bg-surface); border-right: 1px solid var(--border-glow); display: flex; flex-direction: column; }
-        .sidebar-header { padding: 1.5rem; border-bottom: 1px solid var(--border-glow); display: flex; align-items: center; justify-content: space-between; }
-        .client-list { flex: 1; overflow-y: auto; padding: 1rem; }
-        .client-item { padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
-        .client-item:hover { background: #1e293b; }
-        .client-item.active { background: #1e293b; border-color: var(--accent); box-shadow: var(--accent-glow); }
-        
-        .main-content { flex: 1; padding: 2rem; overflow-y: auto; background: var(--bg-base); }
-        
-        .glass-panel { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid var(--border-glow); border-radius: 12px; padding: 1.5rem; }
-        
-        /* Inputs & Buttons */
-        .btn { background: var(--accent); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-        .btn:hover { background: var(--accent-dark); box-shadow: var(--accent-glow); }
-        .btn-outline { background: transparent; border: 1px solid var(--border-glow); color: var(--text-primary); }
-        .btn-outline:hover { background: #1e293b; border-color: var(--accent); }
-        
-        .input-field { width: 100%; background: #020617; border: 1px solid var(--border-glow); color: #fff; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1rem; outline: none; }
-        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
-        
-        /* Grid */
-        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-        
-        /* Auth Screen */
-        .auth-overlay { position: fixed; inset: 0; background: var(--bg-base); z-index: 9999; display: flex; align-items: center; justify-content: center; }
-        .auth-card { background: var(--bg-surface); border: 1px solid var(--border-glow); padding: 3rem; border-radius: 12px; width: 400px; text-align: center; box-shadow: var(--accent-glow); }
-    </style>
-<link href="theme.css" rel="stylesheet"/>
-<style>
-
-/* SAFE AUDIT FIX STYLES */
-.evl-disp-none { display: none; }
-.evl-disp-none-center { display:none; text-align:center; padding:40px 0; }
-.evl-disp-block-bold { display:block; font-size:inherit; font-weight:bold; margin:inherit; }
-
-
-/* Global Mobile Fixes Overrides */
-@media (max-width: 768px) {
-    .container { padding: 0 1.25rem !important; }
-    .section, .service-section, .stats-section, .cta-section { padding: 3rem 0 !important; }
-    
-    h1 { font-size: clamp(2.2rem, 8vw, 2.8rem) !important; line-height: 1.15 !important; }
-    h2 { font-size: clamp(1.8rem, 6vw, 2.2rem) !important; line-height: 1.2 !important; }
-    h3 { font-size: clamp(1.3rem, 5vw, 1.6rem) !important; }
-    p { font-size: 0.95rem !important; margin-bottom: 1rem !important; }
-    
-    .grid-2, .grid-3, .grid-4, .svc-layout { 
-        grid-template-columns: 1fr !important; 
-        gap: 2rem !important; 
-    }
-    
-    .hero, .services-hero { 
-        padding-top: 100px !important; 
-        min-height: auto !important;
-        padding-bottom: 3rem !important;
-    }
-    
-    .btn { width: 100% !important; padding: 1.1rem !important; font-size: 0.95rem !important; margin-bottom: 0.5rem; }
-    .hero-cta-row { display: flex; flex-direction: column; width: 100%; gap: 0.75rem; }
-    
-    .process-grid { grid-template-columns: 1fr !important; margin-top: 2rem !important; }
-    .process-grid::before { display: none !important; }
-    
-    .footer-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
-    .footer { padding: 4rem 0 2rem !important; }
-    
-    .svc-visual-card { min-height: 250px !important; margin-top: 1.5rem !important; }
-}
-
-/* Hide Quick Actions Graphic Globally */
-.cmd-trigger-hint { display: none !important; }
-
-/* Tighter Desktop Fits for Service Layouts */
-@media (min-width: 1025px) {
-    .service-section { padding: clamp(3rem, 5vh, 4rem) 0 !important; }
-    .svc-layout { gap: 3rem !important; }
-    .svc-visual-card { min-height: 400px !important; }
-    h2.svc-heading { font-size: clamp(2.25rem, 4vw, 3rem) !important; margin-bottom: 1rem !important; }
-    p.svc-desc { margin-bottom: 1.5rem !important; }
-    .svc-checks { margin-bottom: 1rem !important; }
-    .svc-check-item { margin-bottom: 0.75rem !important; }
-}
-</style>
-<link href="theme.css" rel="stylesheet"/>
-<style>
-
-/* SAFE AUDIT FIX STYLES */
-.evl-disp-none { display: none; }
-.evl-disp-none-center { display:none; text-align:center; padding:40px 0; }
-.evl-disp-block-bold { display:block; font-size:inherit; font-weight:bold; margin:inherit; }
-
-@media (max-width:768px) { .mobile-only-item { display: block !important; } }</style>
-<link href="theme.css" rel="stylesheet"/>
-<!-- God-Tier SEO Knowledge Graph & Semantic Authority Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://evolnex.digital/#website",
-      "url": "https://evolnex.digital/",
-      "name": "Evolnex Technologies",
-      "description": "Evolnex Technologies is a digital product company based in Nehru Place, New Delhi, building software, AI systems, and digital products for businesses worldwide.",
-      "publisher": {
-        "@id": "https://evolnex.digital/#organization"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://evolnex.digital/#organization",
-      "name": "Evolnex Technologies",
-      "url": "https://evolnex.digital/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://evolnex.digital/assets/evolnex.webp",
-        "width": 160,
-        "height": 69
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer service",
-        "areaServed": [
-          "IN",
-          "US",
-          "GB",
-          "CA",
-          "AE"
-        ],
-        "availableLanguage": [
-          "English",
-          "Hindi"
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio administration · Evolnex</title>
+    <meta
+      name="description"
+      content="Manage client projects, billing, agreements, files, and incoming growth audit leads."
+    />
+    <link rel="canonical" href="https://evolnex.digital/admin-dashboard" />
+    <meta property="og:title" content="Studio administration · Evolnex" />
+    <meta
+      property="og:description"
+      content="Manage client projects, billing, agreements, files, and incoming growth audit leads."
+    />
+    <meta
+      property="og:image"
+      content="https://evolnex.digital/assets/evolnex-og.svg"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f6f4eb" />
+    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <link
+      rel="preload"
+      href="/assets/studio/vendor/bricolage.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://evolnex.digital/#website",
+            "url": "https://evolnex.digital/",
+            "name": "Evolnex Technologies",
+            "description": "Evolnex Technologies is a digital product company based in Nehru Place, New Delhi, building software, AI systems, and digital products for businesses worldwide.",
+            "publisher": {
+              "@id": "https://evolnex.digital/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://evolnex.digital/#organization",
+            "name": "Evolnex Technologies",
+            "url": "https://evolnex.digital/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://evolnex.digital/assets/evolnex.webp",
+              "width": 160,
+              "height": 69
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "areaServed": ["IN", "US", "GB", "CA", "AE"],
+              "availableLanguage": ["English", "Hindi"]
+            },
+            "sameAs": [
+              "https://linkedin.com/company/evolnex",
+              "https://twitter.com/evolnex",
+              "https://facebook.com/evolnex",
+              "https://youtube.com/@evolnex"
+            ]
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://evolnex.digital/#localbusiness",
+            "name": "Evolnex Digital Marketing & Web Development",
+            "image": "https://evolnex.digital/assets/evolnex.webp",
+            "email": "info&#64;evolnex.digital",
+            "priceRange": "$$$",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Nehru Place",
+              "addressLocality": "New Delhi",
+              "addressRegion": "Delhi",
+              "postalCode": "110019",
+              "addressCountry": "IN"
+            },
+            "parentOrganization": {
+              "@id": "https://evolnex.digital/#organization"
+            }
+          }
         ]
-      },
-      "sameAs": [
-        "https://linkedin.com/company/evolnex",
-        "https://twitter.com/evolnex",
-        "https://facebook.com/evolnex",
-        "https://youtube.com/@evolnex"
-      ]
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": "https://evolnex.digital/#localbusiness",
-      "name": "Evolnex Digital Marketing & Web Development",
-      "image": "https://evolnex.digital/assets/evolnex.webp",
-      "email": "info&#64;evolnex.digital",
-      "priceRange": "$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Nehru Place",
-        "addressLocality": "New Delhi",
-        "addressRegion": "Delhi",
-        "postalCode": "110019",
-        "addressCountry": "IN"
-      },
-      "parentOrganization": {
-        "@id": "https://evolnex.digital/#organization"
       }
-    }
-  ]
-}
-</script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '0000000000000000');
-fbq('track', 'PageView');
-</script>
-<noscript><img class="evl-disp-none" height="1" src="https://www.facebook.com/tr?id=0000000000000000&amp;ev=PageView&amp;noscript=1" width="1"/></noscript>
-
-
-
-  <link rel="canonical" href="https://evolnex.digital/admin-dashboard" />
-</head>
-<body><canvas id="webgl-hero" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none;"></canvas>
-<div class="auth-overlay" id="authScreen">
-<div class="auth-card">
-<h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent);">Evolnex Command</h2>
-<p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.9rem;">Level 5 Clearance Required</p>
-<form onsubmit="event.preventDefault(); login();">
-<input class="input-field" id="aEmail" placeholder="Owner Email" required="" type="email"/>
-<input class="input-field" id="aPass" placeholder="Password" required="" type="password"/>
-<button class="btn" id="loginBtn" style="width: 100%" type="submit">Authenticate</button>
-</form>
-<div id="loginErr" style="color:#ef4444; font-size:0.8rem; margin-top:1rem; display:none;"></div>
-</div>
-</div>
-<div class="layout" id="dashScreen">
-<aside class="sidebar">
-<div class="sidebar-header" style="flex-direction:column; gap:1rem; align-items:stretch;">
-<div style="display:flex; justify-content:space-between; align-items:center;">
-<h2 style="font-size: 1rem; font-weight: 600; color:var(--accent);">Command Center</h2>
-<button class="btn btn-outline" onclick="document.getElementById('modal').style.display='flex'" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">+ Add</button>
-</div>
-<div style="display:flex; gap:0.5rem;">
-<button class="btn btn-outline" id="tabClients" onclick="showTab('clients')" style="flex:1; padding:0.4rem; font-size:0.8rem; border-color:var(--accent); color:var(--accent);">Clients</button>
-<button class="btn btn-outline" id="tabLeads" onclick="showTab('leads')" style="flex:1; padding:0.4rem; font-size:0.8rem;">Leads CRM</button>
-</div>
-</div>
-<div class="client-list" id="cList"></div>
-<div style="padding: 1rem; border-top: 1px solid var(--border-glow);">
-<button class="btn btn-outline" onclick="logout()" style="width: 100%;">Logout</button>
-</div>
-</aside>
-<main class="main-content">
-<div id="emptyState" style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
-                Select a client to manage their enterprise environment.
-            </div>
-<div id="leadsView" style="display: none; height:100%; flex-direction:column;">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
-<div>
-<h1 style="font-size: 2rem; font-weight: 700;">Leads CRM</h1>
-<p style="color: var(--text-secondary);">Manage incoming AI Audit leads.</p>
-</div>
-<button class="btn btn-outline" onclick="downloadCSV()">Download CSV Backup</button>
-</div>
-<div class="glass-panel" style="flex:1; overflow-y:auto; padding:0;">
-<table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
-<thead style="background:#020617; position:sticky; top:0;">
-<tr>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Date</th>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Name</th>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Contact</th>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Business</th>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Revenue</th>
-<th style="padding:1rem; text-align:left; border-bottom:1px solid var(--border-glow); color:var(--text-secondary);">Bottleneck</th>
-</tr>
-</thead>
-<tbody id="leadsTableBody"></tbody>
-</table>
-</div>
-</div>
-<div id="clientDetails" style="display: none;">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
-<div>
-<h1 id="cdName" style="font-size: 2rem; font-weight: 700;">Client Name</h1>
-<p id="cdEmail" style="color: var(--text-secondary);">email</p>
-</div>
-<button class="btn" id="saveBtn" onclick="saveSettings()">Save Status</button>
-</div>
-<div class="grid-layout">
-<!-- Column 1 -->
-<div style="display:flex; flex-direction:column; gap:1.5rem;">
-<div class="glass-panel">
-<h3 style="margin-bottom: 1rem; font-size: 1rem; color:var(--accent);">Global Status Controls</h3>
-<label style="font-size: 0.8rem; color: var(--text-secondary);">Project Phase</label>
-<select class="input-field" id="pStatus">
-<option value="Phase 1: Architecture &amp; Design">Phase 1: Architecture &amp; Design</option>
-<option value="Phase 2: Core Engineering">Phase 2: Core Engineering</option>
-<option value="Phase 3: QA &amp; Security Audit">Phase 3: QA &amp; Security Audit</option>
-<option value="Phase 4: Production Launch">Phase 4: Production Launch</option>
-</select>
-<label style="font-size: 0.8rem; color: var(--text-secondary);">Lighthouse Score Target</label>
-<input class="input-field" id="pScore" max="100" min="0" type="number" value="100"/>
-</div>
-<div class="glass-panel">
-<h3 style="margin-bottom: 1rem; font-size: 1rem; color:var(--accent);">Generate Contract (MSA)</h3>
-<form onsubmit="event.preventDefault(); generateContract();">
-<input class="input-field" id="cBusiness" placeholder="Client Business Name" required="" type="text"/>
-<input class="input-field" id="cService" placeholder="Service Provided" required="" type="text"/>
-<textarea class="input-field" id="cTerms" placeholder="Custom Terms (JSON or Text)" required="" rows="3"></textarea>
-<button class="btn" id="genCBtn" style="width:100%" type="submit">Generate &amp; Send Contract</button>
-</form>
-</div>
-<div class="glass-panel">
-<h3 style="margin-bottom: 1rem; font-size: 1rem; color:var(--accent);">Generate Invoice</h3>
-<form onsubmit="event.preventDefault(); generateInvoice();">
-<input class="input-field" id="iBusiness" placeholder="Client Business Name" required="" type="text"/>
-<input class="input-field" id="iService" placeholder="Service Name (e.g., Enterprise Web App)" required="" type="text"/>
-<input class="input-field" id="iTotal" placeholder="Total Amount (USD)" required="" type="number"/>
-<button class="btn" id="genIBtn" style="width:100%" type="submit">Generate AI Invoice</button>
-</form>
-</div>
-</div>
-<!-- Column 2 -->
-<div style="display:flex; flex-direction:column; gap:1.5rem;">
-<div class="glass-panel">
-<h3 style="margin-bottom: 1rem; font-size: 1rem; color:var(--accent);">Project Vault Management</h3>
-<div id="vaultList" style="margin-bottom: 1rem; display:flex; flex-direction:column; gap:0.5rem; max-height:200px; overflow-y:auto;"></div>
-<form onsubmit="event.preventDefault(); upload();" style="display: flex; gap: 0.5rem;">
-<input class="input-field" id="fUpload" required="" style="margin: 0;" type="file"/>
-<button class="btn" id="uploadBtn" type="submit">Upload</button>
-</form>
-</div>
-<div class="glass-panel" style="flex:1; display:flex; flex-direction:column;">
-<h3 style="margin-bottom: 1rem; font-size: 1rem; color:var(--accent);">Direct Comms (Live)</h3>
-<div id="chatBox" style="flex:1; min-height: 250px; overflow-y:auto; margin-bottom:1rem; display:flex; flex-direction:column; gap:0.5rem; padding-right:0.5rem;"></div>
-<form onsubmit="event.preventDefault(); send();" style="display: flex; gap: 0.5rem;">
-<input autocomplete="off" class="input-field" id="mInput" placeholder="Message client..." style="margin: 0;" type="text"/>
-<button class="btn" type="submit">Send</button>
-</form>
-</div>
-</div>
-</div>
-</div>
-</main>
-</div>
-<!-- Modal for New Client -->
-<div id="modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 999;">
-<div class="auth-card" style="position: relative;">
-<button onclick="document.getElementById('modal').style.display='none'" style="position: absolute; right: 1rem; top: 1rem; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem;">✕</button>
-<h2 style="margin-bottom: 1.5rem; font-size: 1.2rem; color:var(--accent);">New Client</h2>
-<form onsubmit="event.preventDefault(); createC();">
-<input class="input-field" id="ncName" placeholder="Client Name" required="" type="text"/>
-<input class="input-field" id="ncEmail" placeholder="Client Email" required="" type="email"/>
-<input class="input-field" id="ncPass" placeholder="Secure Password" required="" type="password"/>
-<button class="btn" id="createBtn" style="width: 100%" type="submit">Generate Keys</button>
-</form>
-</div>
-</div>
-<script>
-        const API = 'https://evolnex-backend-nysg.onrender.com/api';
-        let tok = sessionStorage.getItem('ev_adm_tok');
-        let sel = null;
-        let pollInt = null;
-        let adminId = null;
-
-        function escapeHTML(str) {
-            return document.createElement('div').appendChild(document.createTextNode(str)).parentNode.innerHTML;
-        }
-
-        if(tok) { document.getElementById('authScreen').style.display='none'; document.getElementById('dashScreen').style.display='flex'; init(); }
-
-        async function login() {
-            const btn = document.getElementById('loginBtn'); btn.innerText = 'Verifying...'; btn.disabled = true;
-            try {
-                const res = await fetch(API+'/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('aEmail').value, password: document.getElementById('aPass').value }) });
-                const data = await res.json();
-                if(data.token && data.role === 'admin') {
-                    tok = data.token; sessionStorage.setItem('ev_adm_tok', tok);
-                    document.getElementById('authScreen').style.display='none'; document.getElementById('dashScreen').style.display='flex'; init();
-                } else {
-                    document.getElementById('loginErr').innerText = data.error || 'Access Denied'; document.getElementById('loginErr').style.display = 'block';
-                }
-            } catch(e) { document.getElementById('loginErr').innerText = 'Network error.'; document.getElementById('loginErr').style.display = 'block'; }
-            btn.innerText = 'Authenticate'; btn.disabled = false;
-        }
-
-        function logout() { sessionStorage.removeItem('ev_adm_tok'); location.reload(); }
-
-        async function init() {
-            try {
-                const res = await fetch(API+'/me', { headers: { 'Authorization': 'Bearer '+tok } });
-                if(res.status===401||res.status===403) return logout();
-                const u = await res.json(); adminId = u.id;
-                loadC();
-            } catch(e) { logout(); }
-        }
-
-        function showTab(tab) {
-            document.getElementById('tabClients').style.borderColor = 'var(--border-glow)';
-            document.getElementById('tabClients').style.color = 'var(--text-primary)';
-            document.getElementById('tabLeads').style.borderColor = 'var(--border-glow)';
-            document.getElementById('tabLeads').style.color = 'var(--text-primary)';
-            
-            document.getElementById('clientDetails').style.display = 'none';
-            document.getElementById('emptyState').style.display = 'none';
-            document.getElementById('leadsView').style.display = 'none';
-            document.getElementById('cList').style.display = 'none';
-
-            if(tab === 'clients') {
-                document.getElementById('tabClients').style.borderColor = 'var(--accent)';
-                document.getElementById('tabClients').style.color = 'var(--accent)';
-                document.getElementById('cList').style.display = 'block';
-                if(sel) document.getElementById('clientDetails').style.display = 'block';
-                else document.getElementById('emptyState').style.display = 'flex';
-                loadC();
-            } else if(tab === 'leads') {
-                document.getElementById('tabLeads').style.borderColor = 'var(--accent)';
-                document.getElementById('tabLeads').style.color = 'var(--accent)';
-                document.getElementById('leadsView').style.display = 'flex';
-                loadLeads();
-            }
-        }
-
-        async function loadLeads() {
-            try {
-                const res = await fetch(API+'/admin/leads', { headers: { 'Authorization': 'Bearer '+tok } });
-                const leads = await res.json();
-                const tbody = document.getElementById('leadsTableBody');
-                tbody.innerHTML = leads.map(l => `
-                    <tr style="border-bottom:1px solid var(--border-glow);">
-                        <td style="padding:1rem;">${new Date(l.created_at).toLocaleDateString()}</td>
-                        <td style="padding:1rem; font-weight:600; color:#fff;">${escapeHTML(l.name)}</td>
-                        <td style="padding:1rem;">${escapeHTML(l.email)}<br><span style="color:var(--text-secondary); font-size:0.8rem;">${escapeHTML(l.phone||'')}</span></td>
-                        <td style="padding:1rem;">${escapeHTML(l.business_type)}</td>
-                        <td style="padding:1rem;">${escapeHTML(l.revenue)}</td>
-                        <td style="padding:1rem;">${escapeHTML(l.bottleneck)}</td>
-                    </tr>
-                `).join('');
-            } catch(e) {}
-        }
-
-        async function downloadCSV() {
-            try {
-                const res = await fetch(API+'/admin/leads/export', { headers: { 'Authorization': 'Bearer '+tok } });
-                if(!res.ok) return alert('Export failed.');
-                const blob = await res.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'evolnex_leads_backup.csv';
-                a.click();
-            } catch(e) {}
-        }
-
-        async function loadC() {
-            try {
-                const res = await fetch(API+'/admin/clients', { headers: { 'Authorization': 'Bearer '+tok } });
-                if(res.status===401||res.status===403) return logout();
-                const clients = await res.json();
-                const list = document.getElementById('cList'); list.innerHTML = '';
-                clients.forEach(c => {
-                    const d = document.createElement('div'); d.className = 'client-item';
-                    if(c.id === sel) d.classList.add('active');
-                    d.innerHTML = `<strong style="font-size:0.9rem;">${escapeHTML(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--text-secondary)">${escapeHTML(c.email)}</span>`;
-                    d.onclick = () => {
-                        document.querySelectorAll('.client-item').forEach(el=>el.classList.remove('active'));
-                        d.classList.add('active'); sel = c.id;
-                        document.getElementById('emptyState').style.display='none'; 
-                        if(document.getElementById('leadsView').style.display === 'none') {
-                            document.getElementById('clientDetails').style.display='block';
-                        }
-                        document.getElementById('cdName').innerText = c.name; document.getElementById('cdEmail').innerText = c.email;
-                        document.getElementById('pStatus').value = c.project_status || "Phase 1: Architecture & Design";
-                        document.getElementById('pScore').value = c.performance_score || "100";
-                        loadM(); loadV();
-                        if(pollInt) clearInterval(pollInt); pollInt = setInterval(()=>{loadM(); loadV();}, 3000);
-                    };
-                    list.appendChild(d);
-                });
-            } catch(e) {}
-        }
-
-        async function createC() {
-            const btn = document.getElementById('createBtn'); btn.disabled=true; btn.innerText='Creating...';
-            try {
-                const res = await fetch(API+'/admin/clients', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+tok }, body: JSON.stringify({ name: document.getElementById('ncName').value, email: document.getElementById('ncEmail').value, password: document.getElementById('ncPass').value }) });
-                if(res.ok) { document.getElementById('modal').style.display='none'; document.getElementById('ncName').value=''; document.getElementById('ncEmail').value=''; document.getElementById('ncPass').value=''; loadC(); }
-                else { const errData = await res.json(); alert('Error: ' + errData.error); }
-            } catch(e) {}
-            btn.disabled=false; btn.innerText='Generate Keys';
-        }
-
-        async function saveSettings() {
-            const btn = document.getElementById('saveBtn'); btn.innerText='Saving...';
-            try {
-                const body = { project_status: document.getElementById('pStatus').value, performance_score: document.getElementById('pScore').value };
-                const res = await fetch(API+'/admin/clients/'+sel, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+tok }, body: JSON.stringify(body) });
-                if(res.ok) loadC();
-            } catch(e) {}
-            setTimeout(()=>btn.innerText='Save Status', 1000);
-        }
-
-        async function upload() {
-            const f = document.getElementById('fUpload').files[0]; if(!f||!sel) return;
-            const btn = document.getElementById('uploadBtn'); btn.disabled=true; btn.innerText='...';
-            const fd = new FormData(); fd.append('file', f); fd.append('client_id', sel);
-            try {
-                const res = await fetch(API+'/files/upload', { method: 'POST', headers: { 'Authorization': 'Bearer '+tok }, body: fd });
-                if(res.ok) { document.getElementById('fUpload').value=''; loadV(); }
-            } catch(e) {}
-            btn.disabled=false; btn.innerText='Upload';
-        }
-
-        async function loadV() {
-            if(!sel) return;
-            try {
-                const res = await fetch(API+'/files?client_id='+sel, { headers: { 'Authorization': 'Bearer '+tok } });
-                const files = await res.json();
-                const l = document.getElementById('vaultList');
-                if(!files.length) { l.innerHTML = '<div style="color:var(--text-secondary); font-size:0.8rem;">No files.</div>'; return; }
-                l.innerHTML = files.map(f => `
-                    <div style="background:#1e293b; padding:0.5rem; border-radius:4px; font-size:0.8rem; border:1px solid var(--border-glow); display:flex; justify-content:space-between;">
-                        <span>${escapeHTML(f.original_name)}</span><span style="color:var(--accent)">${(f.size/1024/1024).toFixed(2)}MB</span>
-                    </div>
-                `).join('');
-            } catch(e) {}
-        }
-
-        async function loadM() {
-            if(!sel) return;
-            try {
-                const res = await fetch(API+'/messages?client_id='+sel, { headers: { 'Authorization': 'Bearer '+tok } });
-                const msgs = await res.json();
-                const b = document.getElementById('chatBox');
-                const atBottom = b.scrollHeight - b.scrollTop <= b.clientHeight + 50;
-                b.innerHTML = msgs.map(m => `<div style="padding:0.6rem; border-radius:6px; max-width:85%; font-size:0.85rem; ${m.sender_id===adminId?'background:#38bdf8; color:#000; align-self:flex-end;':'background:#1e293b; border:1px solid #334155; align-self:flex-start;'}">${escapeHTML(m.message)}</div>`).join('');
-                if(atBottom) b.scrollTop = b.scrollHeight;
-            } catch(e) {}
-        }
-
-        async function send() {
-            const t = document.getElementById('mInput').value; if(!t||!sel) return;
-            document.getElementById('mInput').value='';
-            try {
-                await fetch(API+'/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+tok }, body: JSON.stringify({ receiver_id: sel, message: t }) });
-                loadM();
-            } catch(e) {}
-        }
-
-        async function generateContract() {
-            const btn = document.getElementById('genCBtn'); btn.disabled=true; btn.innerText='Generating...';
-            try {
-                const body = {
-                    client_id: sel,
-                    business_name: document.getElementById('cBusiness').value,
-                    service_name: document.getElementById('cService').value,
-                    terms_json: document.getElementById('cTerms').value
-                };
-                await fetch(API+'/admin/contracts', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+tok }, body: JSON.stringify(body) });
-                document.getElementById('cBusiness').value=''; document.getElementById('cService').value=''; document.getElementById('cTerms').value='';
-                alert('Contract Generated and sent to client vault.');
-            } catch(e) {}
-            btn.disabled=false; btn.innerText='Generate & Send Contract';
-        }
-
-        async function generateInvoice() {
-            const btn = document.getElementById('genIBtn'); btn.disabled=true; btn.innerText='Generating...';
-            try {
-                const total = parseFloat(document.getElementById('iTotal').value);
-                const bdown = {
-                    "Architecture & Strategy": (total * 0.25).toFixed(2),
-                    "Core Engineering": (total * 0.50).toFixed(2),
-                    "QA & Deployment": (total * 0.25).toFixed(2)
-                };
-                const body = {
-                    client_id: sel,
-                    business_name: document.getElementById('iBusiness').value,
-                    service_name: document.getElementById('iService').value,
-                    total_amount: total,
-                    breakdown_json: JSON.stringify(bdown)
-                };
-                await fetch(API+'/admin/invoices', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+tok }, body: JSON.stringify(body) });
-                document.getElementById('iBusiness').value=''; document.getElementById('iService').value=''; document.getElementById('iTotal').value='';
-                alert('Invoice Generated and sent to client vault.');
-            } catch(e) {}
-            btn.disabled=false; btn.innerText='Generate AI Invoice';
-        }
     </script>
-<script>
-    // Lazy load PDF engine to score 100/100 on PageSpeed
-    window.addEventListener('load', function() {
-        setTimeout(function() {
-            if (!document.getElementById('lazy-jspdf')) {
-                var s = document.createElement('script');
-                s.id = 'lazy-jspdf';
-                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-                document.body.appendChild(s);
-            }
-        }, 1000);
-    });
-</script>
-<!-- Web3Forms AJAX Interceptor -->
-<script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const forms = document.querySelectorAll('form[action="https://formsubmit.co/ajax/evolvixtechnology@gmail.com"]');
-            forms.forEach(form => {
-                form.removeAttribute('target');
-                form.addEventListener('submit', async function(e) {
-                    if (this.id === 'godContactForm' && typeof handleGodSubmit === 'function') {
-                        // handleGodSubmit is defined in contact.html, we let it handle UI
-                    } else {
-                        e.preventDefault();
-                        const btn = this.querySelector('button[type="submit"]');
-                        if(btn) btn.textContent = 'SENDING...';
-                        const formData = new FormData(this);
-                        try {
-                            await fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
-                            if(btn) { btn.textContent = '✓ REQUEST SENT'; btn.style.background = '#10b981'; btn.style.color = '#fff'; }
-                        } catch(err) {
-                            if(btn) btn.textContent = 'ERROR, TRY AGAIN';
-                        }
-                    }
-                });
-            });
-        });
-    </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer="" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer="" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script defer="" src="theme.js"></script>
-</body>
+  </head>
+  <body class="workspace-page">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="mast">
+      <div class="mast-in">
+        <a href="/" aria-label="Evolnex home"
+          ><span class="wordmark"
+            ><i aria-hidden="true"><b></b><b></b><b></b></i>Evolnex<span
+              class="logo-dot"
+              >.</span
+            ></span
+          ></a
+        >
+        <nav id="nav" aria-label="Primary">
+          <a href="/services.html">Services</a
+          ><a href="/case-studies.html">Work</a
+          ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
+          ><a class="mobile-only" href="/client-portal.html">Client portal</a>
+        </nav>
+        <div class="mast-actions">
+          <button
+            class="searchbtn"
+            data-open="finder"
+            aria-label="Search the site"
+          >
+            <span aria-hidden="true">⌕</span></button
+          ><a class="button small" href="/contact.html"
+            >Start a project <span aria-hidden="true">↗</span></a
+          ><button class="menubtn" aria-controls="nav" aria-expanded="false">
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="wrap">
+      <section id="auth" class="app-login">
+        <div>
+          <p class="kicker">Evolnex / Workspaces</p>
+          <h1>Studio administration.</h1>
+          <p class="lede">
+            Manage client projects, billing, agreements, files, and incoming
+            growth audit leads.
+          </p>
+        </div>
+        <div class="paper">
+          <h2>Sign in</h2>
+          <form method="post" class="app-form" id="login">
+            <label
+              >Email address<input type="email" name="email" required /></label
+            ><label
+              >Password<input type="password" name="password" required /></label
+            ><button class="button">Sign in ↗</button>
+            <p role="status"></p>
+          </form>
+        </div>
+      </section>
+      <div id="workspace" data-kind="admin" hidden>
+        <header class="app-title">
+          <p class="kicker">Evolnex / Workspaces</p>
+          <h1>Studio administration.</h1>
+          <div>
+            <span id="viewer"></span>
+            <button class="text-link" id="logout">Sign out</button>
+          </div>
+        </header>
+        <p role="status" id="app-status"></p>
+        <div class="app-frame">
+          <nav class="app-rail" aria-label="Workspace sections">
+            <button data-tab="clients" aria-pressed="true">
+              Manage clients</button
+            ><button data-tab="create" aria-pressed="false">New client</button
+            ><button data-tab="crm" aria-pressed="false">Leads CRM</button>
+          </nav>
+          <div class="app-panels">
+            <section id="clients" class="app-panel">
+              <h2>Manage clients</h2>
+              <label>Client<select id="client-picker"></select></label>
+              <div id="client-editor" hidden>
+                <div class="app-grid">
+                  <form method="post" class="app-form" id="phase-form">
+                    <h3>Project status</h3>
+                    <label
+                      >Project phase<select name="project_status">
+                        <option value="Phase 1: Architecture & Design">
+                          Phase 1: Architecture & Design
+                        </option>
+                        <option value="Phase 2: Core Engineering">
+                          Phase 2: Core Engineering
+                        </option>
+                        <option value="Phase 3: QA & Security Audit">
+                          Phase 3: QA & Security Audit
+                        </option>
+                        <option value="Phase 4: Production Launch">
+                          Phase 4: Production Launch
+                        </option>
+                      </select></label
+                    ><label
+                      >Performance target (0–100)<input
+                        type="number"
+                        name="performance_score"
+                        required /></label
+                    ><button class="button">Save status ↗</button>
+                    <p role="status"></p>
+                  </form>
+                  <form method="post" class="app-form" id="invoice-form">
+                    <h3>Issue an invoice</h3>
+                    <label
+                      >Business name<input
+                        type="text"
+                        name="business_name"
+                        required /></label
+                    ><label
+                      >Service<input
+                        type="text"
+                        name="service_name"
+                        required /></label
+                    ><label
+                      >Total amount (USD)<input
+                        type="number"
+                        name="total_amount"
+                        required /></label
+                    ><button class="button">Issue invoice ↗</button>
+                    <p role="status"></p>
+                  </form>
+                  <form method="post" class="app-form" id="contract-form">
+                    <h3>Prepare an agreement</h3>
+                    <label
+                      >Business name<input
+                        type="text"
+                        name="business_name"
+                        required /></label
+                    ><label
+                      >Service<input
+                        type="text"
+                        name="service_name"
+                        required /></label
+                    ><label
+                      >Agreement terms<textarea
+                        required
+                        name="terms_json"
+                      ></textarea></label
+                    ><button class="button">Issue agreement ↗</button>
+                    <p role="status"></p>
+                  </form>
+                  <form method="post" class="app-form" id="upload-form">
+                    <h3>Project files</h3>
+                    <label
+                      >Upload a file<input
+                        type="file"
+                        name="file"
+                        required /></label
+                    ><button class="button">Upload file ↗</button>
+                    <p role="status"></p>
+                  </form>
+                  <div id="file-list"></div>
+                  <div>
+                    <h3>Client messages</h3>
+                    <div id="message-list" class="thread"></div>
+                    <form method="post" class="app-form" id="message-form">
+                      <label
+                        >Your message<input
+                          type="text"
+                          name="message"
+                          required /></label
+                      ><button class="button">Send message ↗</button>
+                      <p role="status"></p>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section id="create" class="app-panel" hidden>
+              <h2>New client</h2>
+              <form method="post" class="app-form" id="new-client-form">
+                <label
+                  >Client name<input type="text" name="name" required /></label
+                ><label>Email<input type="email" name="email" required /></label
+                ><label
+                  >Password<input
+                    type="password"
+                    name="password"
+                    required /></label
+                ><button class="button">Create account ↗</button>
+                <p role="status"></p>
+              </form>
+            </section>
+            <section id="crm" class="app-panel" hidden>
+              <h2>Leads CRM</h2>
+              <button id="export-leads" class="button">Export CSV ↓</button>
+              <div class="table-scroll" id="crm-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div>
+            <p class="kicker">Evolnex Technologies</p>
+            <h2>Have a project<br />in mind?</h2>
+          </div>
+          <a class="button light" href="/contact.html"
+            >Talk to the studio <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="foot-links">
+          <a href="/services.html">Services</a
+          ><a href="/case-studies.html">Work</a
+          ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
+          ><a href="/careers.html">Careers</a
+          ><a href="/resources.html">Resources</a
+          ><a href="/client-portal.html">Client portal</a
+          ><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a
+          ><button data-open="assistant">Ask Astra</button>
+        </div>
+        <div class="colophon">
+          <span>New Delhi, India</span
+          ><a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="finder">
+      <button class="close" aria-label="Close search">×</button>
+      <p class="kicker">Site directory</p>
+      <h2>Find a page or tool</h2>
+      <label
+        >Search<input
+          type="search"
+          id="find-input"
+          placeholder="Try pricing, audit, or portal"
+      /></label>
+      <div id="find-list"></div>
+    </dialog>
+    <dialog id="assistant">
+      <button class="close" aria-label="Close assistant">×</button>
+      <p class="kicker">Studio assistant</p>
+      <h2>Ask Astra.</h2>
+      <p>Explore services, project costs, and your next step.</p>
+      <div class="chips">
+        <button data-ask="Which service fits my project?">Find a service</button
+        ><button data-ask="How much does a website cost?">
+          Estimate a budget
+        </button>
+      </div>
+      <div class="thread" aria-live="polite"></div>
+      <form method="post" id="ask-form">
+        <label
+          >Your question<input
+            name="question"
+            required
+            maxlength="2000" /></label
+        ><button class="button">Ask Astra ↗</button>
+      </form>
+    </dialog>
+    <button class="ask-fab" data-open="assistant"><i></i> Ask Astra</button>
+    <script src="/assets/studio/studio.js" defer></script>
+    <script defer src="/assets/studio/workspace.js"></script>
+  </body>
 </html>
-
-
-
-
-
-
-
-
