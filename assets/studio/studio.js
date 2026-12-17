@@ -131,7 +131,7 @@
         _template: "table",
         ...submission,
       }),
-      signal: AbortSignal.timeout(18000),
+      signal: AbortSignal.timeout(45000),
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || String(result?.success) !== "true") {
@@ -157,6 +157,9 @@
       btn.disabled = true;
       status.textContent = "Sending…";
       status.dataset.state = "pending";
+      const deliveryStatus = setTimeout(() => {
+        status.textContent = "Waiting for delivery confirmation…";
+      }, 9000);
       try {
         await sendMail({
           ...Object.fromEntries(new FormData(form)),
@@ -170,13 +173,16 @@
         status.textContent =
           form.dataset.message || "Your application has been received.";
         status.dataset.state = "success";
-      } catch {
+      } catch (error) {
         status.textContent =
-          form.dataset.failure ||
-          "Delivery failed. Try again or email contact@evolnex.digital.";
+          error.name === "TimeoutError"
+            ? "Delivery is unconfirmed. Your details are still in the form. Please check before sending again."
+            : form.dataset.failure ||
+              "Delivery could not be confirmed. Try again or email contact@evolnex.digital.";
         status.dataset.state = "error";
         nativeSubmit.hidden = false;
       } finally {
+        clearTimeout(deliveryStatus);
         btn.disabled = false;
       }
     };
