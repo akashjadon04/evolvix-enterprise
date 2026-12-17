@@ -2,6 +2,11 @@
   const pages = [
     ["Home", "/"],
     ["Services & capabilities", "/services.html"],
+    ["Web development", "/web-development.html"],
+    ["App development", "/app-development.html"],
+    ["SaaS platforms", "/saas-platforms.html"],
+    ["Technical & local SEO", "/technical-seo.html"],
+    ["Digital marketing", "/digital-marketing.html"],
     ["Projects & case studies", "/case-studies.html"],
     ["Pricing & project estimator", "/pricing.html#estimator"],
     ["Annual revenue calculator", "/pricing.html#deal-value"],
@@ -91,6 +96,8 @@
       card.hidden = value !== "All work" && card.dataset.category !== value;
   }
   const params = new URLSearchParams(location.search);
+  if (params.get("review") === "1" && document.querySelector("#audit-request"))
+    open("audit-request");
   for (const btn of filterButtons)
     btn.onclick = () => applyFilter(btn.dataset.filter);
   if (filterButtons.some((b) => b.dataset.filter === params.get("category")))

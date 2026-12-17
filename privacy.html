@@ -93,6 +93,8 @@
     <link rel="stylesheet" href="/assets/studio/paper.css" />
     <script defer="" src="/assets/studio/experience.js"></script>
     <script defer="" src="/assets/studio/chat.js"></script>
+    <link href="/assets/studio/sections.css" rel="stylesheet" />
+    <script defer src="/assets/studio/sections.js"></script>
   </head>
   <body class="legal-page" data-page="privacy">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -137,6 +139,7 @@
       </header>
       <div class="legal-container">
         <aside class="sidebar">
+          <div aria-hidden="true" class="crate-seal">Data & privacy</div>
           <h3>Contents</h3>
           <ul>
             <li><a href="#collection">1. Data Collection</a></li>
@@ -145,7 +148,7 @@
             <li><a href="#security">4. Advanced Security Protocols</a></li>
             <li><a href="#rights">5. Your Legal Rights</a></li>
             <li><a href="#contact">6. Contact Data Protection</a></li>
-            <li class="mobile-only-item evl-disp-none">
+            <li class="legacy-mobile-cta">
               <a href="/contact.html">Start Project →</a>
             </li>
           </ul>
@@ -181,7 +184,7 @@
               <strong>Usage Data:</strong> Analytical telemetry regarding how
               you utilize our AI Audit, software interfaces, and documentation.
             </li>
-            <li class="mobile-only-item evl-disp-none">
+            <li class="legacy-mobile-cta">
               <a href="/contact.html">Start Project →</a>
             </li>
           </ul>
@@ -203,7 +206,7 @@
               To manage our contractual relationship with you, including
               notifying you about architectural updates.
             </li>
-            <li class="mobile-only-item evl-disp-none">
+            <li class="legacy-mobile-cta">
               <a href="/contact.html">Start Project →</a>
             </li>
           </ul>
@@ -222,7 +225,7 @@
               <strong>Legal Compliance:</strong> When strictly mandated by
               international law enforcement accompanied by a verified warrant.
             </li>
-            <li class="mobile-only-item evl-disp-none">
+            <li class="legacy-mobile-cta">
               <a href="/contact.html">Start Project →</a>
             </li>
           </ul>
@@ -245,7 +248,7 @@
             <li>
               Opt-out of automated AI profiling and marketing communications.
             </li>
-            <li class="mobile-only-item evl-disp-none">
+            <li class="legacy-mobile-cta">
               <a href="/contact.html">Start Project →</a>
             </li>
           </ul>
@@ -275,19 +278,71 @@
             >Talk to the studio <span aria-hidden="true">↗</span></a
           >
         </div>
-        <div class="foot-links">
-          <a href="/services.html">Services</a
-          ><a href="/case-studies.html">Work</a
-          ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
-          ><a href="/careers.html">Careers</a
-          ><a href="/resources.html">Resources</a
-          ><a href="/client-portal.html">Client portal</a
-          ><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a
-          ><button data-open="assistant">Ask Astra</button>
-        </div>
+        <nav aria-label="Footer" class="foot-links footer-pages">
+          <section>
+            <h3>Services</h3>
+            <ul>
+              <li><a href="/services.html">All capabilities</a></li>
+              <li><a href="/web-development.html">Web development</a></li>
+              <li><a href="/app-development.html">App development</a></li>
+              <li><a href="/saas-platforms.html">SaaS platforms</a></li>
+              <li>
+                <a href="/technical-seo.html">Technical &amp; local SEO</a>
+              </li>
+              <li><a href="/digital-marketing.html">Digital marketing</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Company</h3>
+            <ul>
+              <li><a href="/about.html">About the studio</a></li>
+              <li><a href="/case-studies.html">Selected work</a></li>
+              <li><a href="/pricing.html">Pricing</a></li>
+              <li><a href="/careers.html">Careers</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Tools &amp; workspaces</h3>
+            <ul>
+              <li><a href="/#audit">Growth audit</a></li>
+              <li><a href="/pricing.html#estimator">Project estimator</a></li>
+              <li><a href="/astraquote/">AstraQuote</a></li>
+              <li><a href="/client-portal.html">Client portal</a></li>
+              <li><a href="/resources.html">Resources</a></li>
+              <li>
+                <button type="button" data-open="assistant">Ask Astra</button>
+              </li>
+              <li>
+                <a href="/contact.html?review=1#project-brief"
+                  >Free website review</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Information</h3>
+            <ul>
+              <li>
+                <a href="/privacy.html" aria-current="page">Privacy policy</a>
+              </li>
+              <li><a href="/terms.html">Terms of service</a></li>
+            </ul>
+            <h3 class="footer-follow">Follow Evolnex</h3>
+            <ul class="footer-social">
+              <li>
+                <a href="https://www.linkedin.com/company/evolnex">LinkedIn</a>
+              </li>
+              <li><a href="https://www.instagram.com/evolnex">Instagram</a></li>
+              <li><a href="https://www.youtube.com/@evolnex">YouTube</a></li>
+              <li><a href="https://x.com/evolnex">X</a></li>
+              <li><a href="https://www.facebook.com/evolnex">Facebook</a></li>
+            </ul>
+          </section>
+        </nav>
         <div class="colophon">
-          <span>New Delhi, India</span
-          ><a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
+          <address>Nehru Place, New Delhi 110019, India</address>
+          <a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
         </div>
       </div>
     </footer>
@@ -305,7 +360,13 @@
     </dialog>
     <dialog class="astra-panel" id="assistant">
       <header class="astra-header">
-        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <img
+          alt=""
+          class="astra-mark"
+          height="42"
+          src="/assets/studio/visual/astra-mark.svg"
+          width="42"
+        />
         <div>
           <h2>Astra</h2>
           <p id="astra-mode">Evolnex studio assistant</p>
@@ -341,8 +402,15 @@
       </div>
       <div class="astra-conversation">
         <div class="astra-empty">
-          <span aria-hidden="true" class="astra-orb"></span>
-          <h3>Where should we start?</h3>
+          <div class="astra-emblem">
+            <img
+              alt=""
+              src="/assets/studio/visual/astra-mark.svg"
+              width="38"
+              height="38"
+            />
+            <h3>Where should we start?</h3>
+          </div>
           <p>
             Tell me what you’re building. I can help with scope, cost, tools, or
             finding the right service.
@@ -390,7 +458,13 @@
       <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
     <button class="ask-fab" data-open="assistant">
-      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+      <img
+        alt=""
+        class="astra-mark"
+        height="36"
+        src="/assets/studio/visual/astra-mark.svg"
+        width="36"
+      /><span>Ask Astra</span>
     </button>
     <script defer="" src="/assets/studio/studio.js"></script>
   </body>

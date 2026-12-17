@@ -8,16 +8,38 @@
       ecom: [31500, 56000],
       seo: [10500, 21000],
     };
+    const scopeFactors = {
+      mvp: [1, 1],
+      growth: [1.5, 1.5],
+      enterprise: [2.5, 3],
+    };
+    const priorityFactor = 1.3;
+    const highestEstimate =
+      Math.max(...Object.values(ranges).map(([, high]) => high)) *
+      scopeFactors.enterprise[1] *
+      priorityFactor;
     const requestForm = document.querySelector("#estimate-request form");
+    const scopeMeter = document.querySelector(".estimate-scope-meter");
+    const selectedType = new URLSearchParams(location.search).get("type");
+    if (Object.hasOwn(ranges, selectedType))
+      priceForm.elements.service.value = selectedType;
     function estimate() {
       const { service, scale, time } = priceForm.elements;
       const [low, high] = ranges[service.value],
-        rush = time.value === "asap" ? 1.3 : 1;
-      const [a, b] = { mvp: [1, 1], growth: [1.5, 1.5], enterprise: [2.5, 3] }[
-        scale.value
-      ];
-      const value = inr(low * a * rush) + " – " + inr(high * b * rush);
+        rush = time.value === "asap" ? priorityFactor : 1;
+      const [a, b] = scopeFactors[scale.value];
+      const minimum = low * a * rush;
+      const maximum = high * b * rush;
+      const value = inr(minimum) + " – " + inr(maximum);
       document.querySelector("#estimate").textContent = value;
+      scopeMeter?.style.setProperty(
+        "--range-start",
+        (minimum / highestEstimate) * 100 + "%",
+      );
+      scopeMeter?.style.setProperty(
+        "--range-width",
+        ((maximum - minimum) / highestEstimate) * 100 + "%",
+      );
       const unit =
         service.value === "seo" ? "Monthly retainer" : "One-time project";
       const choices = [service, scale, time]
@@ -48,8 +70,13 @@
     priceForm.addEventListener("change", estimate);
     estimate();
     const input = document.querySelector("#deal-value");
+    const revenueChart = document.querySelector(".revenue-sheet");
     function annual() {
       const valid = input.value !== "" && input.validity.valid;
+      revenueChart?.style.setProperty(
+        "--chart-fill",
+        valid && input.valueAsNumber > 0 ? "1" : "0",
+      );
       document.querySelector("#annual-revenue").textContent = valid
         ? new Intl.NumberFormat("en-US", {
             style: "currency",

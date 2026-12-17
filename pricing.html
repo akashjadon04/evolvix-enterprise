@@ -93,6 +93,8 @@
     <link href="/assets/studio/paper.css" rel="stylesheet" />
     <script defer="" src="/assets/studio/experience.js"></script>
     <script defer="" src="/assets/studio/chat.js"></script>
+    <link href="/assets/studio/sections.css" rel="stylesheet" />
+    <script defer src="/assets/studio/sections.js"></script>
   </head>
   <body class="" data-page="pricing">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -174,6 +176,9 @@
         <section class="estimate-ticket estimate-receipt">
           <p class="kicker">Planning estimate</p>
           <h2 aria-live="polite" id="estimate">₹14,000 – ₹24,500</h2>
+          <div class="estimate-scope-meter" aria-hidden="true">
+            <span></span>
+          </div>
           <p id="estimate-note">
             One-time project · Final scope confirmed with the studio.
           </p>
@@ -195,7 +200,7 @@
           <h2>Annual revenue<br />calculator.</h2>
           <p>Model one additional deal per month at your average deal value.</p>
         </div>
-        <div class="paper">
+        <div class="paper revenue-tool">
           <label
             >Average deal value (USD)<input
               id="deal-value"
@@ -210,6 +215,17 @@
             class="number"
             id="annual-revenue"
           ></strong>
+          <div class="revenue-sheet" aria-hidden="true">
+            <i style="--height: 8.333%"></i><i style="--height: 16.667%"></i
+            ><i style="--height: 25%"></i><i style="--height: 33.333%"></i
+            ><i style="--height: 41.667%"></i><i style="--height: 50%"></i
+            ><i style="--height: 58.333%"></i><i style="--height: 66.667%"></i
+            ><i style="--height: 75%"></i><i style="--height: 83.333%"></i
+            ><i style="--height: 91.667%"></i><i style="--height: 100%"></i>
+          </div>
+          <div class="revenue-axis" aria-hidden="true">
+            <span>Jan</span><span>Cumulative revenue</span><span>Dec</span>
+          </div>
         </div>
       </section>
       <section class="band">
@@ -235,6 +251,11 @@
         <div>
           <p class="kicker">Project terms</p>
           <h2>What shapes the final quote.</h2>
+          <ol aria-label="Quote inputs" class="flow-sheet" data-stock="yellow">
+            <li>Scope and deliverables</li>
+            <li>Build and launch window</li>
+            <li>Support and ownership</li>
+          </ol>
         </div>
         <div class="questions">
           <details>
@@ -289,22 +310,69 @@
             >Talk to the studio <span aria-hidden="true">↗</span></a
           >
         </div>
-        <div class="foot-links">
-          <a href="/services.html">Services</a
-          ><a href="/case-studies.html">Work</a
-          ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
-          ><a href="/careers.html">Careers</a
-          ><a href="/resources.html">Resources</a
-          ><a href="/client-portal.html">Client portal</a
-          ><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a
-          ><button data-open="assistant">Ask Astra</button>
-          <button data-open="audit-request" type="button">
-            Free website review
-          </button>
-        </div>
+        <nav aria-label="Footer" class="foot-links footer-pages">
+          <section>
+            <h3>Services</h3>
+            <ul>
+              <li><a href="/services.html">All capabilities</a></li>
+              <li><a href="/web-development.html">Web development</a></li>
+              <li><a href="/app-development.html">App development</a></li>
+              <li><a href="/saas-platforms.html">SaaS platforms</a></li>
+              <li>
+                <a href="/technical-seo.html">Technical &amp; local SEO</a>
+              </li>
+              <li><a href="/digital-marketing.html">Digital marketing</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Company</h3>
+            <ul>
+              <li><a href="/about.html">About the studio</a></li>
+              <li><a href="/case-studies.html">Selected work</a></li>
+              <li><a href="/pricing.html" aria-current="page">Pricing</a></li>
+              <li><a href="/careers.html">Careers</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Tools &amp; workspaces</h3>
+            <ul>
+              <li><a href="/#audit">Growth audit</a></li>
+              <li><a href="/pricing.html#estimator">Project estimator</a></li>
+              <li><a href="/astraquote/">AstraQuote</a></li>
+              <li><a href="/client-portal.html">Client portal</a></li>
+              <li><a href="/resources.html">Resources</a></li>
+              <li>
+                <button type="button" data-open="assistant">Ask Astra</button>
+              </li>
+              <li>
+                <button type="button" data-open="audit-request">
+                  Free website review
+                </button>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Information</h3>
+            <ul>
+              <li><a href="/privacy.html">Privacy policy</a></li>
+              <li><a href="/terms.html">Terms of service</a></li>
+            </ul>
+            <h3 class="footer-follow">Follow Evolnex</h3>
+            <ul class="footer-social">
+              <li>
+                <a href="https://www.linkedin.com/company/evolnex">LinkedIn</a>
+              </li>
+              <li><a href="https://www.instagram.com/evolnex">Instagram</a></li>
+              <li><a href="https://www.youtube.com/@evolnex">YouTube</a></li>
+              <li><a href="https://x.com/evolnex">X</a></li>
+              <li><a href="https://www.facebook.com/evolnex">Facebook</a></li>
+            </ul>
+          </section>
+        </nav>
         <div class="colophon">
-          <span>New Delhi, India</span
-          ><a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
+          <address>Nehru Place, New Delhi 110019, India</address>
+          <a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
         </div>
       </div>
     </footer>
@@ -482,7 +550,13 @@
     </dialog>
     <dialog class="astra-panel" id="assistant">
       <header class="astra-header">
-        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <img
+          alt=""
+          class="astra-mark"
+          height="42"
+          src="/assets/studio/visual/astra-mark.svg"
+          width="42"
+        />
         <div>
           <h2>Astra</h2>
           <p id="astra-mode">Evolnex studio assistant</p>
@@ -518,8 +592,15 @@
       </div>
       <div class="astra-conversation">
         <div class="astra-empty">
-          <span aria-hidden="true" class="astra-orb"></span>
-          <h3>Where should we start?</h3>
+          <div class="astra-emblem">
+            <img
+              alt=""
+              src="/assets/studio/visual/astra-mark.svg"
+              width="38"
+              height="38"
+            />
+            <h3>Where should we start?</h3>
+          </div>
           <p>
             Tell me what you’re building. I can help with scope, cost, tools, or
             finding the right service.
@@ -567,7 +648,13 @@
       <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
     <button class="ask-fab" data-open="assistant">
-      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+      <img
+        alt=""
+        class="astra-mark"
+        height="36"
+        src="/assets/studio/visual/astra-mark.svg"
+        width="36"
+      /><span>Ask Astra</span>
     </button>
     <script defer="" src="/assets/studio/studio.js"></script>
     <script defer="" src="/assets/studio/tools.js"></script>

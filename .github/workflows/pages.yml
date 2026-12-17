@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir _site
           cp .nojekyll CNAME index.html about.html admin-dashboard.html careers.html case-studies.html client-portal.html contact.html pricing.html privacy.html resources.html services.html success.html terms.html llms.txt robots.txt sitemap.xml _site/
+          cp web-development.html app-development.html saas-platforms.html technical-seo.html digital-marketing.html _site/
           cp -R assets astraquote .well-known _site/
       - uses: actions/upload-pages-artifact@v5
         with:

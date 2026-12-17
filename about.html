@@ -93,6 +93,8 @@
     <link href="/assets/studio/paper.css" rel="stylesheet" />
     <script defer="" src="/assets/studio/experience.js"></script>
     <script defer="" src="/assets/studio/chat.js"></script>
+    <link href="/assets/studio/sections.css" rel="stylesheet" />
+    <script defer src="/assets/studio/sections.js"></script>
   </head>
   <body class="" data-page="about">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -167,59 +169,132 @@
           >
         </div>
       </section>
-      <section class="band studio-practice">
-        <p class="kicker">Ways to work with Evolnex</p>
-        <div class="studio-practice-content">
+      <section class="press-workbench" data-stock="blue">
+        <div class="press-copy">
           <h2>From the desk to production.</h2>
-          <div>
-            <p>
-              The studio works across the interface, the system underneath, and
-              the handover that lets the client team keep going after launch.
-            </p>
-            <a class="folio-ribbon" href="/#method"
-              >Follow the process <span aria-hidden="true">↗</span></a
-            >
-          </div>
+          <p>
+            Product design, engineering, and the handover your team needs to
+            keep working after launch.
+          </p>
+          <a class="button light" href="/#method"
+            >Follow the process <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="press-frame">
+          <img
+            src="/assets/studio/visual/risograph-workbench.webp"
+            srcset="
+              /assets/studio/visual/risograph-workbench-small.webp  700w,
+              /assets/studio/visual/risograph-workbench.webp       1420w
+            "
+            sizes="(max-width: 760px) 90vw, 62vw"
+            alt="Translucent acetate and cobalt browser wireframes on a print table"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
       <section class="band">
         <div class="section-head">
           <div><h2>Inside the lab.</h2></div>
         </div>
-        <div class="directory">
-          <a href="https://evolnex-relay.vercel.app"
-            ><div>
-              <h3>Evolnex Relay</h3>
+        <div class="proof-layout" data-proof-stage>
+          <div class="questions">
+            <details
+              name="lab"
+              data-proof-image="/assets/studio/projects/relay-workspace-demo.webp"
+              data-proof-alt="Illustrative Evolnex Relay workspace"
+              data-proof-caption="Evolnex Relay · Workspace illustration"
+              open
+            >
+              <summary>Evolnex Relay<span aria-hidden="true">+</span></summary>
               <p>
-                WhatsApp, Telegram and Gmail conversations in a single review
-                queue.
+                WhatsApp, Telegram, and Gmail routes converge in one private
+                operator workspace. The review queue lets a person take over
+                complex conversations.
               </p>
-            </div>
-            <span aria-hidden="true">↗</span></a
-          ><a href="https://astra-ai-sandy-two.vercel.app"
-            ><div>
-              <h3>Astra AI</h3>
+              <a class="text-link" href="https://evolnex-relay.vercel.app"
+                >Open Relay sign-in ↗</a
+              >
+            </details>
+            <details
+              name="lab"
+              data-proof-image="/assets/studio/projects/astra-live.webp"
+              data-proof-alt="Astra AI sign-in screen"
+              data-proof-caption="Astra AI · Live sign-in"
+            >
+              <summary>Astra AI<span aria-hidden="true">+</span></summary>
               <p>
-                A workspace for conversation, visual canvas, and model routing.
+                The production workspace combines model routing, streaming
+                responses, and a visual canvas. The site’s own Astra assistant
+                uses the same live backend.
               </p>
-            </div>
-            <span aria-hidden="true">↗</span></a
-          ><a href="https://evolnex.digital/astraquote/"
-            ><div>
-              <h3>AstraQuote</h3>
-              <p>From Swiss trade registries to searchable lead dossiers.</p>
-            </div>
-            <span aria-hidden="true">↗</span></a
-          ><a href="https://playful-brand-scroll-landing.vercel.app"
-            ><div>
-              <h3>Titan Rail</h3>
+              <a class="text-link" href="https://astra-ai-sandy-two.vercel.app"
+                >Open Astra sign-in ↗</a
+              >
+            </details>
+            <details
+              name="lab"
+              data-proof-image="/assets/studio/projects/devisbat-live.webp"
+              data-proof-alt="DevisBat website for field quoting"
+              data-proof-caption="DevisBat · Swiss trade software"
+            >
+              <summary>DevisBat<span aria-hidden="true">+</span></summary>
               <p>
-                A launch site that turns a logistics workflow into a physical
-                story.
+                Swiss trade teams turn field notes and photos into priced quotes
+                and QR-bill invoices.
               </p>
+              <a class="text-link" href="https://devisbat.ch"
+                >Visit DevisBat ↗</a
+              >
+            </details>
+            <details
+              name="lab"
+              data-proof-image="/assets/studio/projects/astraquote-live.webp"
+              data-proof-alt="AstraQuote lead explorer"
+              data-proof-caption="AstraQuote · Lead intelligence"
+            >
+              <summary>AstraQuote<span aria-hidden="true">+</span></summary>
+              <p>
+                Search Swiss trade records by canton, company size, and fit,
+                then export the matching records.
+              </p>
+              <a class="text-link" href="/astraquote/"
+                >Explore the lead data ↗</a
+              >
+            </details>
+            <details
+              name="lab"
+              data-proof-image="/assets/studio/projects/titan-rail-live.webp"
+              data-proof-alt="Titan Rail scrollytelling site"
+              data-proof-caption="Titan Rail · Interactive launch"
+            >
+              <summary>Titan Rail<span aria-hidden="true">+</span></summary>
+              <p>
+                The logistics case study uses a scroll-driven tape spool to make
+                the fulfilment workflow tangible.
+              </p>
+              <a
+                class="text-link"
+                href="https://playful-brand-scroll-landing.vercel.app"
+                >Explore Titan Rail ↗</a
+              >
+            </details>
+          </div>
+          <figure class="proof-frame" data-stock="ink">
+            <div class="proof-mat">
+              <img
+                class="proof-image"
+                src="/assets/studio/projects/relay-workspace-demo.webp"
+                alt="Illustrative Evolnex Relay workspace"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <span aria-hidden="true">↗</span></a
-          >
+            <figcaption class="proof-caption">
+              Evolnex Relay · Workspace illustration
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section class="band split">
@@ -271,6 +346,19 @@
           </details>
         </div>
       </section>
+      <section class="band split">
+        <div>
+          <p class="kicker">Careers</p>
+          <h2>Work with us.</h2>
+        </div>
+        <div>
+          <p>
+            We work across interface design, software engineering, and growth.
+            Bring a project you can talk through with the team.
+          </p>
+          <a class="text-link" href="/careers.html">See open roles ↗</a>
+        </div>
+      </section>
     </main>
     <footer class="foot">
       <div class="wrap">
@@ -288,22 +376,71 @@
             >Talk to the studio <span aria-hidden="true">↗</span></a
           >
         </div>
-        <div class="foot-links">
-          <a href="/services.html">Services</a
-          ><a href="/case-studies.html">Work</a
-          ><a href="/pricing.html">Pricing</a><a href="/about.html">Studio</a
-          ><a href="/careers.html">Careers</a
-          ><a href="/resources.html">Resources</a
-          ><a href="/client-portal.html">Client portal</a
-          ><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a
-          ><button data-open="assistant">Ask Astra</button>
-          <button data-open="audit-request" type="button">
-            Free website review
-          </button>
-        </div>
+        <nav aria-label="Footer" class="foot-links footer-pages">
+          <section>
+            <h3>Services</h3>
+            <ul>
+              <li><a href="/services.html">All capabilities</a></li>
+              <li><a href="/web-development.html">Web development</a></li>
+              <li><a href="/app-development.html">App development</a></li>
+              <li><a href="/saas-platforms.html">SaaS platforms</a></li>
+              <li>
+                <a href="/technical-seo.html">Technical &amp; local SEO</a>
+              </li>
+              <li><a href="/digital-marketing.html">Digital marketing</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Company</h3>
+            <ul>
+              <li>
+                <a href="/about.html" aria-current="page">About the studio</a>
+              </li>
+              <li><a href="/case-studies.html">Selected work</a></li>
+              <li><a href="/pricing.html">Pricing</a></li>
+              <li><a href="/careers.html">Careers</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Tools &amp; workspaces</h3>
+            <ul>
+              <li><a href="/#audit">Growth audit</a></li>
+              <li><a href="/pricing.html#estimator">Project estimator</a></li>
+              <li><a href="/astraquote/">AstraQuote</a></li>
+              <li><a href="/client-portal.html">Client portal</a></li>
+              <li><a href="/resources.html">Resources</a></li>
+              <li>
+                <button type="button" data-open="assistant">Ask Astra</button>
+              </li>
+              <li>
+                <button type="button" data-open="audit-request">
+                  Free website review
+                </button>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Information</h3>
+            <ul>
+              <li><a href="/privacy.html">Privacy policy</a></li>
+              <li><a href="/terms.html">Terms of service</a></li>
+            </ul>
+            <h3 class="footer-follow">Follow Evolnex</h3>
+            <ul class="footer-social">
+              <li>
+                <a href="https://www.linkedin.com/company/evolnex">LinkedIn</a>
+              </li>
+              <li><a href="https://www.instagram.com/evolnex">Instagram</a></li>
+              <li><a href="https://www.youtube.com/@evolnex">YouTube</a></li>
+              <li><a href="https://x.com/evolnex">X</a></li>
+              <li><a href="https://www.facebook.com/evolnex">Facebook</a></li>
+            </ul>
+          </section>
+        </nav>
         <div class="colophon">
-          <span>New Delhi, India</span
-          ><a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
+          <address>Nehru Place, New Delhi 110019, India</address>
+          <a href="mailto:contact@evolnex.digital">contact@evolnex.digital</a>
         </div>
       </div>
     </footer>
@@ -385,7 +522,13 @@
     </dialog>
     <dialog class="astra-panel" id="assistant">
       <header class="astra-header">
-        <img alt="" height="42" src="/assets/evolnex.webp" width="42" />
+        <img
+          alt=""
+          class="astra-mark"
+          height="42"
+          src="/assets/studio/visual/astra-mark.svg"
+          width="42"
+        />
         <div>
           <h2>Astra</h2>
           <p id="astra-mode">Evolnex studio assistant</p>
@@ -421,8 +564,15 @@
       </div>
       <div class="astra-conversation">
         <div class="astra-empty">
-          <span aria-hidden="true" class="astra-orb"></span>
-          <h3>Where should we start?</h3>
+          <div class="astra-emblem">
+            <img
+              alt=""
+              src="/assets/studio/visual/astra-mark.svg"
+              width="38"
+              height="38"
+            />
+            <h3>Where should we start?</h3>
+          </div>
           <p>
             Tell me what you’re building. I can help with scope, cost, tools, or
             finding the right service.
@@ -470,7 +620,13 @@
       <p class="astra-save" role="status">Chats are saved on this browser.</p>
     </dialog>
     <button class="ask-fab" data-open="assistant">
-      <span aria-hidden="true" class="astra-orb"></span><span>Ask Astra</span>
+      <img
+        alt=""
+        class="astra-mark"
+        height="36"
+        src="/assets/studio/visual/astra-mark.svg"
+        width="36"
+      /><span>Ask Astra</span>
     </button>
     <script defer="" src="/assets/studio/studio.js"></script>
   </body>
