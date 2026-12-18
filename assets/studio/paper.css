@@ -1536,3 +1536,14 @@ body {
     margin-left: 4px;
   }
 }
+
+/* Fit the full headline beside the project folio at each screen size. */
+.home .folio-title h1 {
+  font-size: clamp(3rem, 8.1vw, 9rem);
+}
+
+@media (max-width: 760px) {
+  .home .folio-title h1 {
+    font-size: clamp(1.9rem, 9vw, 4.5rem);
+  }
+}
