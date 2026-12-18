@@ -6,6 +6,8 @@
 Evolnex Technologies is a digital product company based in Nehru Place, New Delhi, Delhi 110019, India. Our multidisciplinary team builds software, AI systems, SaaS platforms, web applications, and mobile products for businesses worldwide.
 
 ## Core Services
+- AI automation and business integration
+- Agentic AI and human reviewed agents
 - SaaS engineering and platform architecture
 - Web application development
 - Mobile application development
@@ -16,6 +18,8 @@ Evolnex Technologies is a digital product company based in Nehru Place, New Delh
 
 ## Key Pages
 - Homepage: https://evolnex.digital/
+- AI automation: https://evolnex.digital/ai-automation
+- Agentic AI: https://evolnex.digital/agentic-ai
 - Services: https://evolnex.digital/services
 - Portfolio: https://evolnex.digital/case-studies
 - About: https://evolnex.digital/about

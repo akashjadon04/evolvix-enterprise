@@ -2,6 +2,8 @@
   const pages = [
     ["Home", "/"],
     ["Services & capabilities", "/services.html"],
+    ["AI automation & business integration", "/ai-automation.html"],
+    ["Agentic AI & AI agents", "/agentic-ai.html"],
     ["Web development", "/web-development.html"],
     ["App development", "/app-development.html"],
     ["SaaS platforms", "/saas-platforms.html"],
@@ -111,11 +113,19 @@
   const brief = document.querySelector('textarea[name="message"]');
   if (brief && params.get("brief"))
     brief.value = params.get("brief").slice(0, 1200);
-  if (brief && params.get("service"))
+  if (brief && params.get("service") && !params.get("brief")) {
+    const serviceNames = {
+      "ai-automation": "AI automation for my business",
+      "agentic-ai": "an AI agent for my business",
+      "svc-ai": "AI automation or agent integration",
+      "web-dev": "web development",
+    };
+    const service = params.get("service");
     brief.value =
       "I would like to discuss " +
-      params.get("service").replace(/-/g, " ") +
+      (serviceNames[service] || service.replace(/-/g, " ")) +
       ".";
+  }
   const endpoint = "https://formsubmit.co/ajax/evolvixtechnology@gmail.com";
   async function sendMail(payload) {
     const { _next, ...submission } = payload;

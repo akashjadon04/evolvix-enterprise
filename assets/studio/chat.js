@@ -226,6 +226,9 @@
         question,
       )
     ) {
+      if (/\b(ai|agentic|agents?|automation|automate|llm)\b/.test(scope)) {
+        return "AI integrations and agents need a custom quote based on your tools, data and review requirements. Share your workflow in the [project brief](/contact.html?service=ai-automation#project-brief).";
+      }
       const range = /\b(saas|mvp|dashboard|web app)\b/.test(scope)
         ? "For a SaaS project, the foundation range is ₹42,000–₹1,05,000."
         : /\b(ecommerce|e-commerce|shop|store|checkout)\b/.test(scope)
@@ -249,11 +252,14 @@
       return "[AstraQuote](/astraquote/) is the Swiss trade lead explorer. You can search company records, filter by canton, fit score or company size, and export the matching records.";
     }
     if (
-      /\b(automation|automate|artificial intelligence|ai|assistant|workflow)\b/.test(
+      /\b(automation|automate|artificial intelligence|ai|agentic|agents?|assistant|workflow)\b/.test(
         question,
       )
     ) {
-      return "Pick one recurring task with a clear input and output. Map what your team does today, where someone needs to review the result, and which tools hold the data. We can then build a pilot and measure time saved. Explore [AI and automation](/services.html#svc-ai) or describe the task in a [project brief](/contact.html).";
+      if (/\b(agentic|agents?)\b/.test(question)) {
+        return "An AI agent can use approved tools to complete a workflow, with people reviewing sensitive decisions. Explore [agentic AI](/agentic-ai.html) or [describe your project](/contact.html?service=agentic-ai#project-brief). What task should the agent handle?";
+      }
+      return "Pick one recurring task with a clear input and output. Map the tools and where people review the result. Explore [AI automation](/ai-automation.html) or describe the task in a [project brief](/contact.html?service=ai-automation#project-brief).";
     }
     if (
       /\b(projects?|work|example|portfolio|built|shipped|case stud)/.test(

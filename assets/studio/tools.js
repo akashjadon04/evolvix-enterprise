@@ -21,25 +21,34 @@
     const requestForm = document.querySelector("#estimate-request form");
     const scopeMeter = document.querySelector(".estimate-scope-meter");
     const selectedType = new URLSearchParams(location.search).get("type");
-    if (Object.hasOwn(ranges, selectedType))
+    if (
+      Object.hasOwn(ranges, selectedType) ||
+      ["ai", "app"].includes(selectedType)
+    )
       priceForm.elements.service.value = selectedType;
     function estimate() {
       const { service, scale, time } = priceForm.elements;
-      const [low, high] = ranges[service.value],
-        rush = time.value === "asap" ? priorityFactor : 1;
-      const [a, b] = scopeFactors[scale.value];
-      const minimum = low * a * rush;
-      const maximum = high * b * rush;
-      const value = inr(minimum) + " – " + inr(maximum);
+      const range = ranges[service.value];
+      let value = "Custom quote";
+      if (scopeMeter)
+        scopeMeter.style.visibility = range ? "visible" : "hidden";
+      if (range) {
+        const [low, high] = range;
+        const rush = time.value === "asap" ? priorityFactor : 1;
+        const [a, b] = scopeFactors[scale.value];
+        const minimum = low * a * rush;
+        const maximum = high * b * rush;
+        value = inr(minimum) + " – " + inr(maximum);
+        scopeMeter?.style.setProperty(
+          "--range-start",
+          (minimum / highestEstimate) * 100 + "%",
+        );
+        scopeMeter?.style.setProperty(
+          "--range-width",
+          ((maximum - minimum) / highestEstimate) * 100 + "%",
+        );
+      }
       document.querySelector("#estimate").textContent = value;
-      scopeMeter?.style.setProperty(
-        "--range-start",
-        (minimum / highestEstimate) * 100 + "%",
-      );
-      scopeMeter?.style.setProperty(
-        "--range-width",
-        ((maximum - minimum) / highestEstimate) * 100 + "%",
-      );
       const unit =
         service.value === "seo" ? "Monthly retainer" : "One-time project";
       const choices = [service, scale, time]
@@ -59,8 +68,9 @@
         document.querySelector("#request-summary").textContent =
           choices + " · " + unit;
       }
-      document.querySelector("#estimate-note").textContent =
-        unit + " · Final scope confirmed with the studio.";
+      document.querySelector("#estimate-note").textContent = range
+        ? unit + " · Final scope confirmed with the studio."
+        : "Pricing depends on integrations, platforms, and delivery scope. Discuss your brief with the studio.";
       document.querySelector("#brief-link").href =
         "/contact.html?" +
         new URLSearchParams({
