@@ -1,5 +1,7 @@
 (() => {
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = matchMedia(
+    "(prefers-reduced-motion: reduce), (max-width: 760px)",
+  );
   const systemButtons = [...document.querySelectorAll("[data-system]")];
   for (const button of systemButtons) {
     button.addEventListener("click", () => {
@@ -102,6 +104,8 @@
     if (motion.matches) {
       for (const link of openFolio) link.href = "#" + file.folioFile + "-print";
     }
+    const mobileLabel = sequence.querySelector("[data-mobile-project-label]");
+    if (mobileLabel) mobileLabel.textContent = "View " + file.name;
     fileStatus.textContent =
       file.name + " selected. Open the folio to see the project.";
     if (!motion.matches) {

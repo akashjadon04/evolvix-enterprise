@@ -1537,13 +1537,164 @@ body {
   }
 }
 
-/* Fit the full headline beside the project folio at each screen size. */
+/* Keep the project link in the desktop folio and in the mobile reading flow. */
+.folio-mobile-open {
+  display: none;
+}
+
 .home .folio-title h1 {
   font-size: clamp(3rem, 8.1vw, 9rem);
 }
 
 @media (max-width: 760px) {
+  .home .folio-pin {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding-block: 30px 38px;
+  }
+
+  .home .folio-desk {
+    display: contents;
+  }
+
+  .home .folio-title,
+  .home .folio-note,
+  .home .folio-files {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    margin-inline: var(--gutter);
+    transform: none;
+    opacity: 1;
+  }
+
+  .home .folio-title {
+    order: 1;
+    pointer-events: auto;
+  }
+
+  .home .folio-title .kicker {
+    margin-bottom: 15px;
+    font-size: 0.67rem;
+    line-height: 1.4;
+  }
+
   .home .folio-title h1 {
-    font-size: clamp(1.9rem, 9vw, 4.5rem);
+    font-size: clamp(1.95rem, 10vw, 4.5rem);
+    line-height: 0.94;
+  }
+
+  .home .folio-note {
+    order: 2;
+    margin-top: 20px;
+  }
+
+  .home .folio-note p {
+    max-width: 52ch;
+    margin-bottom: 13px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .home .folio-note .text-link {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 10px 15px;
+    border: 1px solid #192495;
+    border-radius: 5px;
+    background: var(--cobalt);
+    color: #fffef1;
+    box-shadow: 2px 3px 0 #161951;
+    font-weight: 700;
+  }
+
+  .home .folio-note .folio-ribbon,
+  .home .folio-blue,
+  .home .folio-objects,
+  .home .folio-start,
+  .home .folio-arrival,
+  .home .folio-run,
+  .home .folio-file-anchor {
+    display: none;
+  }
+
+  .home .folio-files {
+    order: 3;
+    margin-top: 30px;
+  }
+
+  .home .folio-files-label {
+    padding-bottom: 8px;
+    font-size: 0.68rem;
+  }
+
+  .home .folio-file-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .home .folio-file-buttons button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 7px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    transform: none;
+  }
+
+  .home .folio-file-buttons button span {
+    display: none;
+  }
+
+  .home .folio-object {
+    order: 4;
+    position: relative;
+    inset: auto;
+    align-self: center;
+    width: min(calc(100% - 2 * var(--gutter) - 8px), 510px);
+    margin: 24px 0 17px;
+    padding-inline: 7px;
+    transform: rotate(-2deg);
+  }
+
+  .home .folio-mobile-open {
+    order: 5;
+    display: inline-flex;
+    align-self: flex-start;
+    margin-inline: var(--gutter);
+  }
+}
+
+@media (max-width: 760px) {
+  .ask-fab {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 6px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 50%;
+  }
+
+  .ask-fab .astra-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ask-fab > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
